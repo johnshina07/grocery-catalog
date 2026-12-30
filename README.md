@@ -25,3 +25,20 @@ A mobile-friendly, searchable grocery catalog for a local shop, powered by a pub
 - Added a local `images/` folder for compressed product thumbnails (under 40 KB) with lazy loading and `onerror` fallback hiding.
 - Added an `image` column (`G1`) in the **Store Catalog** Google Sheet mapped to `./images/<filename>`.
 - Updated `.card` to flex-column and `.price` to `margin-top: auto` for uniform card heights and bottom-aligned prices.
+
+# Store Catalog
+
+A lightweight grocery catalog web app backed by a Google Sheets CSV feed, hosted on GitHub Pages, with barcode and category QR scanning.
+
+**Live Demo:** https://johnshina07.github.io/grocery-catalog/
+
+## How It Works
+- **Data layer:** A Google Sheet (`Store Catalog`) published as CSV (`CSV_URL`) and parsed in `index.html` into cards and category chips.
+- **Scanning (`html5-qrcode`):**
+  - 1D barcodes match against each item's `barcode` column and filter to that product.
+  - Plain-text QR codes (`BEVERAGES`, `SPECIALS`) switch the active category filter.
+- **Controls:** Search input, **Scan** (rear camera on mobile), **Clear** (resets search and category to `All`), and an automatic **Flashlight** toggle when the device supports torch.
+
+## Current Limitations
+- Basic CSV row splitting assumes no unquoted commas inside cells.
+- Public read-only sheet data (suitable for catalogs, not private records).
