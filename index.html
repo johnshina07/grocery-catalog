@@ -30,10 +30,12 @@
     <div class="search-row">
       <input id="search" type="search" placeholder="Search rice, dal, oil, soap..." autocomplete="off" />
       <button id="scan-btn" class="scan-btn" type="button">Scan</button>
+      <button id="clear-btn" type="button" style="border-radius:10px; padding:0 12px;">Clear</button>
     </div>
     <div id="scanner-box">
       <div id="reader"></div>
       <div id="scan-msg">Point camera at a barcode or QR code</div>
+      <button id="torch-btn" type="button" style="width:100%; margin-top:8px; display:none;">Turn Flashlight On</button>
       <button id="close-scan" type="button" style="width:100%; margin-top:8px;">Close Scanner</button>
     </div>
     <div id="cats" class="cats"></div>
@@ -87,8 +89,29 @@
 
     fetch(CSV_URL).then(r => r.text()).then(t => { items = parseCSV(t); render(); });
     document.getElementById("search").addEventListener("input", render);
-
+    
     let qrScanner = null;
+let torchOn = false;
+
+async function toggleTorch() {
+  if (!qrScanner) return;
+  try {
+    torchOn = !torchOn;
+    await qrScanner.applyVideoConstraints({
+      advanced: [{ torch: torchOn }]
+    });
+    document.getElementById("torch-btn").textContent = torchOn ? "Turn Flashlight Off" : "Turn Flashlight On";
+  } catch (err) {
+    document.getElementById("scan-msg").textContent = "Flashlight not supported on this device.";
+  }
+}
+
+document.getElementById("torch-btn").addEventListener("click", toggleTorch);
+document.getElementById("clear-btn").addEventListener("click", () => {
+  activeCat = "All";
+  document.getElementById("search").value = "";
+  render();
+});
 
     function handleScanMatch(rawText) {
       const code = String(rawText || "").trim();
@@ -137,6 +160,10 @@
           () => {}
         );
         msg.textContent = "Point camera at a barcode or QR code";
+        const caps = qrScanner.getRunningTrackCapabilities?.() || {};
+    if (caps.torch) {
+      document.getElementById("torch-btn").style.display = "block";
+    }
       } catch (err) {
         msg.textContent = "Camera blocked or unavailable — use HTTPS (GitHub Pages) or allow permission.";
         qrScanner = null;
@@ -146,9 +173,13 @@
     async function stopScanner() {
       const box = document.getElementById("scanner-box");
       box.style.display = "none";
+      torchOn = false;
+  const torchBtn = document.getElementById("torch-btn");
+  torchBtn.style.display = "none";
+  torchBtn.textContent = "Turn Flashlight On";
       if (!qrScanner) return;
       try {
-        await qrScanner.stop();
+        await qrScanner.stop(); 
         await qrScanner.clear();
       } catch (_) {}
       qrScanner = null;
