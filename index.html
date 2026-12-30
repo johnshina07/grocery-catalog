@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Store Catalog</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #f7f7f8; }
+    .bar { position: sticky; top: 0; background: #f7f7f8; padding-bottom: 12px; }
+    input { width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 16px; border-radius: 10px; border: 1px solid #ccc; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-top: 10px; }
+    button { border: 1px solid #ddd; background: #fff; padding: 8px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    button.active { background: #111; color: #fff; border-color: #111; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 8px; }
+    .card { background: #fff; border-radius: 12px; padding: 12px; border: 1px solid #e5e5e5; }
+    .price { font-weight: 700; margin-top: 6px; }
+    .muted { color: #666; font-size: 13px; }
+    .out { opacity: 0.55; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <input id="search" type="search" placeholder="Search rice, dal, oil, soap..." autocomplete="off" />
+    <div id="cats" class="cats"></div>
+  </div>
+  <div id="grid" class="grid"></div>
+
+  <script>
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQvcB2HIvM0nyLdWtqqII1fckyw0mZ8gqxqc-hnrr5XiSotsDmwTxmJZ4c7O0QmaVErmNSsEzR8Vgtf/pub?output=csv";
+    let items = [], activeCat = "All";
+
+    function parseCSV(text) {
+      const rows = text.trim().split(/\r?\n/).map(r => r.split(",").map(c => c.replace(/^"|"$/g, "").trim()));
+      const [headers, ...body] = rows;
+      return body.map(cols => Object.fromEntries(headers.map((h, i) => [h.toLowerCase(), cols[i] ?? ""])));
+    }
+
+    function render() {
+      const q = document.getElementById("search").value.toLowerCase().trim();
+      const cats = ["All", ...new Set(items.map(i => i.category).filter(Boolean))];
+      const catsEl = document.getElementById("cats");
+      catsEl.innerHTML = "";
+      cats.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.textContent = cat;
+        btn.className = cat === activeCat ? "active" : "";
+        btn.onclick = () => { activeCat = cat; render(); };
+        catsEl.appendChild(btn);
+      });
+
+      const filtered = items.filter(i => {
+        const matchCat = activeCat === "All" || i.category === activeCat;
+        const hay = `${i.name} ${i.category} ${i.keywords || ""}`.toLowerCase();
+        return matchCat && (!q || hay.includes(q));
+      });
+
+      const grid = document.getElementById("grid");
+      grid.innerHTML = filtered.map(i => {
+        const out = String(i.stock || "").toLowerCase() === "no";
+        return `<div class="card ${out ? "out" : ""}">
+          <div><strong>${i.name}</strong></div>
+          <div class="muted">${i.category} · ${i.unit || ""}</div>
+          <div class="price">₹${i.price} ${out ? '<span class="muted">(Out)</span>' : ""}</div>
+        </div>`;
+      }).join("") || "<p class='muted'>No matching items.</p>";
+    }
+
+    fetch(CSV_URL).then(r => r.text()).then(t => { items = parseCSV(t); render(); });
+    document.getElementById("search").addEventListener("input", render);
+  </script>
+</body>
+</html> 
