@@ -486,6 +486,64 @@
         scroll-behavior: auto !important;
       }
     }
+    .rewards-open {
+      margin-top: 8px;
+      padding: 7px 14px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    #rewards-dialog {
+      width: min(440px, calc(100% - 24px));
+      max-height: 85vh;
+      overflow: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    #rewards-dialog::backdrop { background: rgba(20, 24, 22, 0.45); }
+    .rewards-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .rewards-heading h2 { margin: 0; }
+    .rewards-note { color: var(--ink-secondary); font-size: 13px; }
+    .rewards-balance { padding: 14px; border-radius: var(--radius-md); background: var(--accent-soft); color: var(--accent); font-size: 22px; font-weight: 700; }
+    #rewards-qr { display: block; width: 150px; height: 150px; margin: 12px auto; }
+    #rewards-form { display: grid; gap: 8px; margin: 12px 0; }
+    #rewards-form input { min-width: 0; padding: 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); }
+    #rewards-dialog button { padding: 8px 12px; }
+    #rewards-form button { background: var(--accent); color: white; }
+    .reward-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+    #rewards-status { min-height: 1.4em; color: var(--accent); font-size: 14px; }
+
+    .card.group-card { position: relative; }
+    .group-card .group-trigger {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: var(--radius-lg);
+      background: transparent;
+    }
+    .group-hint { color: var(--accent); font-size: 12px; font-weight: 600; }
+    #product-detail h2 { margin: 12px 0 4px; }
+    #product-back { padding: 8px 14px; }
+    #product-variants { display: grid; gap: 8px; }
+    .variant-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+    .variant-row img { width: 72px; height: 72px; object-fit: cover; border-radius: var(--radius-sm); }
+    .variant-info { flex: 1; min-width: 0; display: grid; gap: 3px; }
+    .variant-name { font-weight: 700; }
+    .variant-row.selected-variant { outline: 2px solid var(--accent); }
   </style>
 
   <script
@@ -561,14 +619,46 @@
       </section>
 
       <nav id="cats" class="cats" aria-label="Product categories"></nav>
+      <button id="rewards-open" class="rewards-open" type="button">Store Rewards</button>
     </div>
   </header>
 
   <main class="catalog">
+    <section id="product-detail" aria-labelledby="product-detail-title" hidden>
+      <button id="product-back" type="button">← Back to catalog</button>
+      <h2 id="product-detail-title"></h2>
+      <p id="product-detail-description" class="rewards-note"></p>
+      <div id="product-variants"></div>
+    </section>
     <div id="grid" class="grid" aria-live="polite">
       <p class="status-msg">Loading catalog…</p>
     </div>
   </main>
+
+  <dialog id="rewards-dialog" aria-labelledby="rewards-title">
+    <div class="rewards-heading">
+      <h2 id="rewards-title">Store Rewards</h2>
+      <button id="rewards-close" type="button">Close</button>
+    </div>
+    <p class="rewards-note">Demo only. Points are saved on this device and cannot be used for real purchases.</p>
+    <div id="rewards-balance" class="rewards-balance">0 points</div>
+    <svg id="rewards-qr" viewBox="0 0 29 29" role="img" aria-label="Demo customer QR code" shape-rendering="crispEdges">
+      <rect width="29" height="29" fill="white"></rect>
+      <path fill="black" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM24 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM22 12h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM5 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM24 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM22 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM4 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM24 22h1v1h-1zM4 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM23 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z"></path>
+    </svg>
+    <p class="rewards-note">Scan this demo customer QR with the catalog scanner to open rewards. Scanning alone does not earn points.</p>
+    <h3>Shopkeeper demo</h3>
+    <form id="rewards-form">
+      <label for="purchase-amount">Confirmed purchase amount (₹)</label>
+      <input id="purchase-amount" type="number" min="10" step="1" required placeholder="e.g. 100">
+      <button type="submit">Confirm purchase and add points</button>
+    </form>
+    <p class="rewards-note">Earn 1 demo point per ₹10 spent, rounded down.</p>
+    <h3>Free products</h3>
+    <div id="reward-list"></div>
+    <p id="rewards-status" role="status" aria-live="polite"></p>
+    <button id="rewards-reset" type="button">Reset demo points</button>
+  </dialog>
 
   <button
     id="scan-btn"
@@ -832,7 +922,7 @@
       if (stock === "out") {
         const badge = document.createElement("span");
         badge.className = "stock-badge";
-        badge.textContent = "Out of stock";
+        badge.textContent = "Not available";
         media.appendChild(badge);
       }
 
@@ -882,7 +972,7 @@
 
       if (stock === "out") {
         stockLabel.classList.add("is-out");
-        stockLabel.textContent = "Out";
+        stockLabel.textContent = "Not available";
       } else if (stock === "in") {
         stockLabel.classList.add("is-in");
         stockLabel.textContent = "In stock";
@@ -897,8 +987,154 @@
       return card;
     }
 
+    function getProductGroupName(item) {
+      const explicit = String(item.product_group || "").trim();
+      if (explicit) return explicit;
+      const name = String(item.name || "").trim();
+      return name || "Unnamed product";
+    }
+
+    function getProductGroupKey(item) {
+      return JSON.stringify([
+        String(item.category || "").trim().toLowerCase(),
+        getProductGroupName(item).toLowerCase()
+      ]);
+    }
+
+    function getProductGroups() {
+      const groups = new Map();
+      for (const item of items) {
+        const key = getProductGroupKey(item);
+        if (!groups.has(key)) {
+          groups.set(key, {
+            key,
+            name: getProductGroupName(item),
+            category: String(item.category || "").trim(),
+            items: []
+          });
+        }
+        groups.get(key).items.push(item);
+      }
+      return groups;
+    }
+
+    let detailScrollPosition = 0;
+
+    function createVariantRow(item, selectedItem) {
+      const row = document.createElement("div");
+      row.className = "variant-row";
+      if (item === selectedItem) row.classList.add("selected-variant");
+
+      const imageName = String(item.image || "").trim();
+      if (imageName) {
+        const img = document.createElement("img");
+        img.alt = item.name || "Product";
+        img.loading = "lazy";
+        img.src = "./images/" + imageName.split("/").map(encodeURIComponent).join("/");
+        img.addEventListener("error", () => img.remove(), { once: true });
+        row.appendChild(img);
+      }
+
+      const info = document.createElement("div");
+      info.className = "variant-info";
+      const name = document.createElement("div");
+      name.className = "variant-name";
+      name.textContent = item.brand ? item.brand + " · " + item.name : item.name;
+      info.appendChild(name);
+      const details = document.createElement("div");
+      details.className = "card-unit";
+      details.textContent = [
+        item.unit,
+        String(item.price || "").trim() ? "₹" + item.price : ""
+      ].filter(Boolean).join(" · ");
+      if (details.textContent) info.appendChild(details);
+      const stock = getStockStatus(item.stock);
+      const status = document.createElement("span");
+      status.className = "stock-inline " + (stock === "in" ? "is-in" : stock === "out" ? "is-out" : "is-unknown");
+      status.textContent = stock === "in" ? "In stock" : stock === "out" ? "Not available" : "Check stock";
+      info.appendChild(status);
+      row.appendChild(info);
+      return row;
+    }
+
+    function openProductGroup(group, selectedItem = null, fromHistory = false) {
+      if (!group) return;
+      const detail = document.getElementById("product-detail");
+      if (detail.hidden) detailScrollPosition = window.scrollY;
+      if (!fromHistory && history.state?.catalogGroup !== group.key) {
+        history.pushState({ catalogGroup: group.key }, "");
+      }
+      const relatedItems = group.items.filter((item, index) => {
+        const isParent = index === 0 && !String(item.brand || "").trim() &&
+          String(item.name || "").trim().toLowerCase() === group.name.toLowerCase();
+        return !isParent || item === selectedItem;
+      });
+      document.getElementById("product-detail-title").textContent = group.name;
+      document.getElementById("product-detail-description").textContent =
+        relatedItems.length + (relatedItems.length === 1 ? " related item" : " related items") +
+        (group.category ? " · " + group.category : "");
+      const variants = document.getElementById("product-variants");
+      variants.replaceChildren();
+      if (!relatedItems.length) {
+        const empty = document.createElement("p");
+        empty.className = "rewards-note";
+        empty.textContent = "No related items added yet.";
+        variants.appendChild(empty);
+      }
+      for (const item of relatedItems) {
+        variants.appendChild(createVariantRow(item, selectedItem));
+      }
+      grid.hidden = true;
+      detail.hidden = false;
+      window.scrollTo(0, 0);
+    }
+
+    function closeProductGroup(restoreScroll = false, fromHistory = false) {
+      const detail = document.getElementById("product-detail");
+      if (detail.hidden) return;
+      detail.hidden = true;
+      grid.hidden = false;
+      if (!fromHistory && history.state?.catalogGroup) history.replaceState(null, "");
+      if (restoreScroll) window.scrollTo(0, detailScrollPosition);
+    }
+
+    function createGroupCard(group) {
+      const first = group.items[0];
+      const optionCount = group.items.length;
+      const multiple = optionCount > 1;
+      const statuses = group.items.map(item => getStockStatus(item.stock));
+      const stock = statuses.includes("in") ? "Yes"
+        : statuses.includes("unknown") ? "" : "No";
+      const card = createProductCard({
+        ...first,
+        name: group.name,
+        price: multiple ? "" : first.price,
+        unit: multiple ? "" : first.unit,
+        stock
+      });
+      card.classList.add("group-card");
+      const hint = document.createElement("div");
+      hint.className = "group-hint";
+      hint.textContent = multiple ? "View " + optionCount + " options" : "View options";
+      card.querySelector(".card-body").appendChild(hint);
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "group-trigger";
+      trigger.setAttribute("aria-label", "Open " + group.name);
+      trigger.addEventListener("click", () => openProductGroup(group));
+      card.appendChild(trigger);
+      return card;
+    }
+
+    function getSearchWords(value) {
+      return String(value ?? "").normalize("NFKC").toLowerCase()
+        .match(/[\p{L}\p{N}]+/gu) || [];
+    }
+
     function renderProducts() {
+      closeProductGroup();
       const query = searchInput.value.toLowerCase().trim();
+      const queryWords = getSearchWords(query);
 
       clearBtn.classList.toggle(
         "has-filter",
@@ -915,23 +1151,36 @@
         return;
       }
 
-      const filtered = items.filter(item => {
+      let filtered = items.filter(item => {
         const category = String(item.category || "").trim();
 
         const matchesCategory =
           activeCat === "All" || category === activeCat;
 
-        const searchable = [
+        const searchableWords = getSearchWords([
           item.name,
-          item.category,
+          item.brand,
+          getProductGroupName(item),
           item.keywords,
           item.barcode,
           item.unit
-        ].filter(Boolean).join(" ").toLowerCase();
+        ].filter(Boolean).join(" "));
 
-        return matchesCategory &&
-          (!query || searchable.includes(query));
+        return matchesCategory && queryWords.every(word =>
+          searchableWords.some(candidate => candidate.startsWith(word))
+        );
       });
+
+      if (!filtered.length && queryWords.length) {
+        filtered = items.filter(item => {
+          const category = String(item.category || "").trim();
+          const categoryWords = getSearchWords(category);
+          return (activeCat === "All" || category === activeCat)
+            && queryWords.every(word =>
+              categoryWords.some(candidate => candidate.startsWith(word))
+            );
+        });
+      }
 
       if (!filtered.length) {
         showStatus(
@@ -941,9 +1190,11 @@
       }
 
       const fragment = document.createDocumentFragment();
-
-      for (const item of filtered) {
-        fragment.appendChild(createProductCard(item));
+      const matchingKeys = new Set(filtered.map(getProductGroupKey));
+      for (const group of getProductGroups().values()) {
+        if (matchingKeys.has(group.key)) {
+          fragment.appendChild(createGroupCard(group));
+        }
       }
 
       grid.replaceChildren(fragment);
@@ -964,6 +1215,10 @@
 
         renderCategories();
         renderProducts();
+        const savedGroup = history.state?.catalogGroup;
+        if (savedGroup) {
+          openProductGroup(getProductGroups().get(savedGroup), null, true);
+        }
       } catch (error) {
         console.error("Catalog loading failed:", error);
 
@@ -971,6 +1226,105 @@
         renderProducts();
       }
     }
+
+    const rewardsDialog = document.getElementById("rewards-dialog");
+    const rewardsBalance = document.getElementById("rewards-balance");
+    const rewardList = document.getElementById("reward-list");
+    const rewardsStatus = document.getElementById("rewards-status");
+    const purchaseAmount = document.getElementById("purchase-amount");
+    const rewardStorageKey = "store-catalog-rewards-demo-v1";
+    const rewardProducts = [
+      { name: "1 kg Iodized Salt", points: 80 },
+      { name: "1 kg Crystal Sugar", points: 100 },
+      { name: "1 L Sunflower Oil", points: 300 },
+      { name: "1 kg Ponni Rice", points: 350 }
+    ];
+
+    function loadDemoPoints() {
+      try {
+        const value = Number(localStorage.getItem(rewardStorageKey));
+        return Number.isSafeInteger(value) && value >= 0 ? value : 0;
+      } catch (_) {
+        return 0;
+      }
+    }
+
+    let demoPoints = loadDemoPoints();
+
+    function saveDemoPoints() {
+      try {
+        localStorage.setItem(rewardStorageKey, String(demoPoints));
+      } catch (_) {
+        rewardsStatus.textContent = "Device storage is unavailable. Points will last until this page closes.";
+      }
+    }
+
+    function renderRewards() {
+      rewardsBalance.textContent = demoPoints.toLocaleString("en-IN") + " points";
+      rewardList.replaceChildren();
+      for (const reward of rewardProducts) {
+        const row = document.createElement("div");
+        row.className = "reward-row";
+        const label = document.createElement("span");
+        label.textContent = reward.name + " · " + reward.points + " points";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = "Redeem";
+        button.disabled = demoPoints < reward.points;
+        button.addEventListener("click", () => {
+          if (demoPoints < reward.points) return;
+          if (!window.confirm("Redeem " + reward.name + " in this demo?")) return;
+          demoPoints -= reward.points;
+          rewardsStatus.textContent = reward.name + " redeemed in the demo.";
+          saveDemoPoints();
+          renderRewards();
+        });
+        row.append(label, button);
+        rewardList.appendChild(row);
+      }
+    }
+
+    function openRewards() {
+      rewardsStatus.textContent = "";
+      renderRewards();
+      if (!rewardsDialog.open) rewardsDialog.showModal();
+    }
+
+    document.getElementById("product-back").addEventListener("click", () => {
+      if (history.state?.catalogGroup) history.back();
+      else closeProductGroup(true);
+    });
+    window.addEventListener("popstate", event => {
+      const group = event.state?.catalogGroup
+        ? getProductGroups().get(event.state.catalogGroup)
+        : null;
+      if (group) openProductGroup(group, null, true);
+      else closeProductGroup(true, true);
+    });
+    document.getElementById("rewards-open").addEventListener("click", openRewards);
+    document.getElementById("rewards-close").addEventListener("click", () => rewardsDialog.close());
+    document.getElementById("rewards-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const amount = Number(purchaseAmount.value);
+      const earned = Math.floor(amount / 10);
+      if (!Number.isSafeInteger(amount) || amount < 10 ||
+          !Number.isSafeInteger(demoPoints + earned)) {
+        rewardsStatus.textContent = "Enter a valid whole rupee amount of at least ₹10.";
+        return;
+      }
+      demoPoints += earned;
+      purchaseAmount.value = "";
+      rewardsStatus.textContent = earned + " demo points added.";
+      saveDemoPoints();
+      renderRewards();
+    });
+    document.getElementById("rewards-reset").addEventListener("click", () => {
+      if (!window.confirm("Reset this device's demo points to zero?")) return;
+      demoPoints = 0;
+      rewardsStatus.textContent = "Demo points reset.";
+      saveDemoPoints();
+      renderRewards();
+    });
 
     searchInput.addEventListener("input", renderProducts);
 
@@ -1183,6 +1537,13 @@
 
       if (!code || scanHandled) return;
 
+      if (code === "STORE-REWARDS") {
+        scanHandled = true;
+        void stopScanner();
+        openRewards();
+        return;
+      }
+
       const upper = code.toUpperCase();
 
       if (upper === "SPECIALS" || upper === "BEVERAGES") {
@@ -1225,6 +1586,7 @@
         renderProducts();
 
         void stopScanner();
+        openProductGroup(getProductGroups().get(getProductGroupKey(matchedItem)), matchedItem);
       } else {
         scanMsg.textContent = `No matching product for ${code}.`;
       }

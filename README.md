@@ -71,3 +71,27 @@ A mobile-friendly storefront for a local grocery shop, deployed on GitHub Pages 
 ## Workflow Notes
 - Edit `index.html` and manage `images/` in VS Code, verify in the browser (`Ctrl+Shift+R`), then commit and push to `main`.
 - Keep `CSV_URL`, `parseCSV`, `handleScanMatch`, barcode `8901765119964`, torch controls, and pinch-to-zoom working during CSS/UI tweaks.
+
+## Clickable product groups
+
+Tap a catalog card to open its detail view and see the related items in a list.
+Existing rows keep their names as groups until a `product_group` is supplied.
+
+To add brands in the Store Catalog sheet, keep the existing columns and add
+two optional headers, `product_group` and `brand`. Use one row per brand
+and pack size. Rows in the same category with the same product group appear
+together. Example values below are illustrative.
+
+| name | category | price | unit | stock | image | product_group | brand |
+|---|---|---:|---|---|---|---|---|
+| Colgate Toothpaste | Personal Care | 90 | 150 g | Yes | colgate-toothpaste.jpg | Toothpaste | Colgate |
+| Pepsodent Toothpaste | Personal Care | 80 | 150 g | Yes | pepsodent-toothpaste.jpg | Toothpaste | Pepsodent |
+| Closeup Toothpaste | Personal Care | 85 | 150 g | No | closeup-toothpaste.jpg | Toothpaste | Closeup |
+
+Keep `keywords` and `barcode` if used. Give each pack its own barcode and
+photo in `images/`. For Ponni Rice, use `Ponni Rice` as the group on each
+brand row and on the existing row if its name differs. Refresh after the
+published CSV updates.
+
+Only items actually entered in the sheet appear in the detail view. Rows marked
+out of stock show **Not available**.
