@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Store Catalog</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #f7f7f8; }
+    .bar { position: sticky; top: 0; background: #f7f7f8; padding-bottom: 12px; }
+    input { width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 16px; border-radius: 10px; border: 1px solid #ccc; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-top: 10px; }
+    button { border: 1px solid #ddd; background: #fff; padding: 8px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    button.active { background: #111; color: #fff; border-color: #111; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+      padding-bottom: 96px;
+    }
+    .card { background: #fff; border-radius: 12px; padding: 12px; border: 1px solid #e5e5e5; display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; background: #f0f0f0; display: block; }
+    .price { font-weight: 700; margin-top: auto; padding-top: 8px; }
+    .muted { color: #666; font-size: 13px; }
+    .out { opacity: 0.55; }
+    .search-row { display: flex; gap: 8px; }
+    .scan-btn {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 30;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #111;
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      font-size: 13px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+    #scanner-box {
+      display: none;
+      margin-top: 10px;
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 10px;
+      position: relative;
+      z-index: 40;
+    }
+    #reader { width: 100%; max-width: 360px; margin: 0 auto; }
+    #scan-msg { font-size: 13px; color: #444; margin-top: 6px; text-align: center; }
+  </style>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+  <div class="bar">
+    <div class="search-row">
+      <input id="search" type="search" placeholder="Search rice, dal, oil, soap..." autocomplete="off" />
+      <button id="scan-btn" class="scan-btn" type="button">Scan</button>
+      <button id="clear-btn" type="button" style="border-radius:10px; padding:0 12px;">Clear</button>
+    </div>
+    <div id="scanner-box">
+      <div id="reader"></div>
+      <div id="scan-msg">Point camera at a barcode or QR code</div>
+      <button id="torch-btn" type="button" style="width:100%; margin-top:8px; display:none;">Turn Flashlight On</button>
+      <button id="close-scan" type="button" style="width:100%; margin-top:8px;">Close Scanner</button>
+    </div>
+    <div id="cats" class="cats"></div>
+  </div>
+  <div id="grid" class="grid"></div>
+
+  <script>
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQvcB2HIvM0nyLdWtqqII1fckyw0mZ8gqxqc-hnrr5XiSotsDmwTxmJZ4c7O0QmaVErmNSsEzR8Vgtf/pub?output=csv";
+    let items = [], activeCat = "All";
+
+    function parseCSV(text) {
+      const rows = text.trim().split(/\r?\n/).map(r => r.split(",").map(c => c.replace(/^"|"$/g, "").trim()));
+      const [headers, ...body] = rows;
+      return body.map(cols => Object.fromEntries(headers.map((h, i) => [h.toLowerCase(), cols[i] ?? ""])));
+    }
+
+    function render() {
+      const q = document.getElementById("search").value.toLowerCase().trim();
+      const cats = ["All", ...new Set(items.map(i => i.category).filter(Boolean))];
+      const catsEl = document.getElementById("cats");
+      catsEl.innerHTML = "";
+      cats.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.textContent = cat;
+        btn.className = cat === activeCat ? "active" : "";
+        btn.onclick = () => { activeCat = cat; render(); };
+        catsEl.appendChild(btn);
+      });
+
+      const filtered = items.filter(i => {
+        const matchCat = activeCat === "All" || i.category === activeCat;
+        const hay = `${i.name} ${i.category} ${i.keywords || ""}`.toLowerCase();
+        return matchCat && (!q || hay.includes(q));
+      });
+
+      const grid = document.getElementById("grid");
+      grid.innerHTML = filtered.map(i => {
+        const out = String(i.stock || "").toLowerCase() === "no";
+        const imgName = (i.image || "").trim();
+        const imgHtml = imgName
+          ? `<img src="./images/${imgName}" alt="${i.name}" loading="lazy" onerror="this.style.display='none'" />`
+          : "";
+        return `<div class="card ${out ? "out" : ""}">
+          ${imgHtml}
+          <div><strong>${i.name}</strong></div>
+          <div class="muted">${i.category} · ${i.unit || ""}</div>
+          <div class="price">₹${i.price} ${out ? '<span class="muted">(Out)</span>' : ""}</div>
+        </div>`;
+      }).join("") || "<p class='muted'>No matching items.</p>";
+    }
+
+    fetch(CSV_URL).then(r => r.text()).then(t => { items = parseCSV(t); render(); });
+    document.getElementById("search").addEventListener("input", render);
+
+    let qrScanner = null;
+    let torchOn = false;
+
+    async function toggleTorch() {
+      if (!qrScanner) return;
+      try {
+        torchOn = !torchOn;
+        await qrScanner.applyVideoConstraints({
+          advanced: [{ torch: torchOn }]
+        });
+        document.getElementById("torch-btn").textContent = torchOn ? "Turn Flashlight Off" : "Turn Flashlight On";
+      } catch (err) {
+        document.getElementById("scan-msg").textContent = "Flashlight not supported on this device.";
+      }
+    }
+
+    document.getElementById("torch-btn").addEventListener("click", toggleTorch);
+    document.getElementById("clear-btn").addEventListener("click", () => {
+      activeCat = "All";
+      document.getElementById("search").value = "";
+      render();
+    });
+
+    function handleScanMatch(rawText) {
+      const code = String(rawText || "").trim();
+      if (!code) return;
+
+      const searchInput = document.getElementById("search");
+      const upper = code.toUpperCase();
+      if (upper === "SPECIALS" || upper === "BEVERAGES") {
+        activeCat = upper === "BEVERAGES" ? "Beverages" : "Specials";
+        searchInput.value = "";
+        document.getElementById("scan-msg").textContent = `Showing ${activeCat}`;
+        render();
+        stopScanner();
+        return;
+      }
+
+      const matchedItem = items.find(
+        (it) => String(it.barcode || "").trim() === code
+      );
+      if (matchedItem) {
+        activeCat = "All";
+        searchInput.value = matchedItem.name;
+        render();
+        stopScanner();
+      } else {
+        searchInput.value = code;
+        render();
+        document.getElementById("scan-msg").textContent = `No match for ${code} — filled search box`;
+      }
+    }
+
+    async function startScanner() {
+      const box = document.getElementById("scanner-box");
+      const msg = document.getElementById("scan-msg");
+      box.style.display = "block";
+      msg.textContent = "Starting camera...";
+
+      if (qrScanner) return;
+      qrScanner = new Html5Qrcode("reader");
+
+      try {
+        await qrScanner.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: { width: 240, height: 140 } },
+          (decodedText) => handleScanMatch(decodedText),
+          () => {}
+        );
+        msg.textContent = "Point camera at a barcode or QR code";
+        const caps = qrScanner.getRunningTrackCapabilities?.() || {};
+        if (caps.torch) {
+          document.getElementById("torch-btn").style.display = "block";
+        }
+      } catch (err) {
+        msg.textContent = "Camera blocked or unavailable — use HTTPS (GitHub Pages) or allow permission.";
+        qrScanner = null;
+      }
+    }
+
+    async function stopScanner() {
+      const box = document.getElementById("scanner-box");
+      box.style.display = "none";
+      torchOn = false;
+      const torchBtn = document.getElementById("torch-btn");
+      torchBtn.style.display = "none";
+      torchBtn.textContent = "Turn Flashlight On";
+      if (!qrScanner) return;
+      try {
+        await qrScanner.stop();
+        await qrScanner.clear();
+      } catch (_) {}
+      qrScanner = null;
+    }
+
+    document.getElementById("scan-btn").addEventListener("click", startScanner);
+    document.getElementById("close-scan").addEventListener("click", stopScanner);
+  </script>
+</body>
+</html>
