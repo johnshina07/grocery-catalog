@@ -144,6 +144,7 @@
       margin-top: 8px;
     }
     .torch-btn {
+      margin-left: auto;
       display: none;
       align-items: center;
       justify-content: center;
@@ -176,23 +177,23 @@
     <div id="scanner-box">
       <div id="reader"></div>
       <div id="scan-msg">Point camera at a barcode or QR code</div>
-      <div class="scanner-actions">
-        <button
-          id="torch-btn"
-          type="button"
-          class="torch-btn"
-          aria-label="Turn flashlight on"
-          aria-pressed="false"
-          title="Turn flashlight on"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6c0 2-2 3-2 5v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9c0-2-2-3-2-5V3h12v3Z" />
-            <path d="M6 6h12" />
-            <path d="M12 12v4" />
-          </svg>
-        </button>
-        <button id="close-scan" type="button" style="width:100%;">Close Scanner</button>
-      </div>
+<div class="scanner-actions">
+  <button id="close-scan" type="button" style="flex:1;">Close Scanner</button>
+  <button
+    id="torch-btn"
+    type="button"
+    class="torch-btn"
+    aria-label="Turn flashlight on"
+    aria-pressed="false"
+    title="Turn flashlight on"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 6c0 2-2 3-2 5v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9c0-2-2-3-2-5V3h12v3Z" />
+      <path d="M6 6h12" />
+      <path d="M12 12v4" />
+    </svg>
+  </button>
+</div>
     </div>
 
     <div id="cats" class="cats"></div>
