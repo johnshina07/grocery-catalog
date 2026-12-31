@@ -42,3 +42,32 @@ A lightweight grocery catalog web app backed by a Google Sheets CSV feed, hosted
 ## Current Limitations
 - Basic CSV row splitting assumes no unquoted commas inside cells.
 - Public read-only sheet data (suitable for catalogs, not private records).
+
+# Store Catalog — Grocery & Essentials
+
+A mobile-friendly storefront for a local grocery shop, deployed on GitHub Pages with a Google Sheets CSV backend, category filters, image assets, and camera barcode/QR scanning.
+
+## Live Demo & Repository
+- **Repository:** `johnshina07/grocery-catalog`
+- **Branch:** `main` (GitHub Pages)
+- **Local Workspace:** `C:\grocery-catalog`
+
+## Features
+- **CSV-Driven Catalog:** Loads product data from a published Google Sheets CSV (`CSV_URL` / `parseCSV`), keeping prices comma-free and currency-symbol-free for safe parsing.
+- **Category & Search Filtering:** Browse items by category or search directly in the catalog.
+- **Camera Barcode / QR Scanning:** Built with `html5-qrcode` (`handleScanMatch`), including lookup support for Ponni Rice (`8901765119964`).
+- **Product Media:** Local images under `images/` with fallback handling when an image is missing.
+
+## Project Structure
+- `index.html` — Main storefront markup, styles, and client-side CSV/scanner logic.
+- `images/` — Product photos referenced by the catalog sheet.
+- `README.md` — Project overview and update notes.
+
+## Updates — 2026-12-31
+- Synced `main` with `origin/main` (`0 ↓ 0 ↑`) so GitHub Pages reflects the latest committed build.
+- Audited `index.html` layout rules (`.card-media`, `.card-foot`, `.price`) and reviewed the `css(vendorPrefix)` lint warning on `-webkit-line-clamp: 2` (line 320).
+- Removed the Kilo Code VS Code extension after free-model picker issues while keeping all local repository files and Git history intact.
+
+## Workflow Notes
+- Edit `index.html` and manage `images/` in VS Code, verify in the browser (`Ctrl+Shift+R`), then commit and push to `main`.
+- Keep `CSV_URL`, `parseCSV`, `handleScanMatch`, barcode `8901765119964`, torch controls, and pinch-to-zoom working during CSS/UI tweaks.
