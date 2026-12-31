@@ -41,6 +41,22 @@
     .cats::-webkit-scrollbar {
       display: none;
     }
+    body.scanner-open {
+  touch-action: none;
+  overflow: hidden;
+}
+.zoom-row {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #333;
+}
+.zoom-row input[type="range"] {
+  flex: 1;
+  padding: 0;
+}
 button {
   border: 1px solid #ddd;
   background: #fff;
@@ -180,6 +196,11 @@ button {
     <div id="scanner-box">
       <div id="reader"></div>
       <div id="scan-msg">Point camera at a barcode or QR code</div>
+      <div id="zoom-row" class="zoom-row">
+        <label for="zoom-slider">Zoom</label>
+        <input id="zoom-slider" type="range" min="1" max="3" step="0.1" value="1" />
+        <span id="zoom-val">1.0x</span>
+      </div>
 <div class="scanner-actions">
   <button id="close-scan" type="button" style="flex:1;">Close Scanner</button>
   <button
@@ -210,6 +231,13 @@ button {
     let activeCat = "All";
     let qrScanner = null;
     let torchOn = false;
+    let zoomSupported = false;
+    let zoomMin = 1;
+    let zoomMax = 1;
+    let zoomStep = 0.1;
+    const zoomRow = document.getElementById("zoom-row");
+    const zoomSlider = document.getElementById("zoom-slider");
+    const zoomVal = document.getElementById("zoom-val");
 
     const torchBtn = document.getElementById("torch-btn");
 
@@ -299,6 +327,16 @@ button {
     }
 
     torchBtn.addEventListener("click", toggleTorch);
+    zoomSlider?.addEventListener("input", async () => {
+  const val = Number(zoomSlider.value);
+  zoomVal.textContent = `${val.toFixed(1)}x`;
+  if (!qrScanner || !zoomSupported) return;
+  try {
+    await qrScanner.applyVideoConstraints({
+      advanced: [{ zoom: val }]
+    });
+  } catch (_) {}
+});
 
     function handleScanMatch(rawText) {
       const code = String(rawText || "").trim();
@@ -357,6 +395,22 @@ button {
         msg.textContent = "Point camera at a barcode or QR code";
         syncTorchUI(false);
         const caps = qrScanner.getRunningTrackCapabilities?.() || {};
+        if (caps.zoom) {
+  zoomSupported = true;
+  zoomMin = caps.zoom.min ?? 1;
+  zoomMax = Math.min(caps.zoom.max ?? 3, 5);
+  zoomStep = caps.zoom.step ?? 0.1;
+  zoomSlider.min = zoomMin;
+  zoomSlider.max = zoomMax;
+  zoomSlider.step = zoomStep;
+  zoomSlider.value = zoomMin;
+  zoomVal.textContent = `${Number(zoomMin).toFixed(1)}x`;
+  zoomRow.style.display = "flex";
+} else {
+  zoomSupported = false;
+  zoomRow.style.display = "none";
+}
+document.body.classList.add("scanner-open");
         if (caps.torch) {
           torchBtn.style.display = "inline-flex";
         }
@@ -368,6 +422,11 @@ button {
 
     async function stopScanner() {
       const box = document.getElementById("scanner-box");
+            document.body.classList.remove("scanner-open");
+zoomRow.style.display = "none";
+zoomSupported = false;
+if (zoomSlider) zoomSlider.value = 1;
+if (zoomVal) zoomVal.textContent = "1.0x";
       box.style.display = "none";
       syncTorchUI(false);
       torchBtn.style.display = "none";
