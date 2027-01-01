@@ -72,38 +72,29 @@ A mobile-friendly storefront for a local grocery shop, deployed on GitHub Pages 
 - Edit `index.html` and manage `images/` in VS Code, verify in the browser (`Ctrl+Shift+R`), then commit and push to `main`.
 - Keep `CSV_URL`, `parseCSV`, `handleScanMatch`, barcode `8901765119964`, torch controls, and pinch-to-zoom working during CSS/UI tweaks.
 
-## Clickable product groups
+## Updates — 2026-12-31: Catalog sheet cleanup
 
-The catalog shows one card per main product. Tap it to see only that product's
-brand rows. The main product itself is never included in the brand count.
+- Organized the Store Catalog sheet into product blocks with types and brands.
+- Applied alternating block shading, thick borders, bold labels, faded repeats, frozen headers and a stock dropdown.
+- Removed three duplicate conditional formatting rules. Four rules remain.
+- Verified 900 rows (150 types and 750 brands), the requested column order and zero merged cells. Values matched the backup after accounting for numeric barcode notation.
+- The local HTML supports the new headers and retains the published CSV URL. The live site displayed products, but direct CSV access was blocked during verification.
 
-In the Store Catalog sheet, keep the existing columns, including
-`product_group` and `brand`. A main product row has its product name in both
-`name` and `product_group`, with `brand` blank. Each brand row uses the
-same category and product group, and has a nonempty `brand`. Use a separate
-row for each pack size. Example values below are illustrative.
+## Catalog navigation and sheet guide
 
-| name | category | price | unit | stock | image | product_group | brand |
-|---|---|---:|---|---|---|---|---|
-| Toothpaste | Personal Care | | | | toothpaste.jpg | Toothpaste | |
-| Colgate Toothpaste | Personal Care | 90 | 150 g | Yes | colgate-toothpaste.jpg | Toothpaste | Colgate |
-| Pepsodent Toothpaste | Personal Care | 80 | 150 g | Yes | pepsodent-toothpaste.jpg | Toothpaste | Pepsodent |
-| Closeup Toothpaste | Personal Care | 85 | 150 g | No | closeup-toothpaste.jpg | Toothpaste | Closeup |
+The intended navigation is **Product → Type → Brands → Detail**. Check the live site after deploying the current `index.html`, as the live homepage still displayed brand rows.
 
-Keep `keywords` and `barcode` if used. Barcodes are for scanning and do not
-determine the product group. Give each pack its own barcode and photo in
-`images/`. For Ponni Rice, use `Ponni Rice` as the group on the main row
-and every brand row. Refresh after the published CSV updates.
+Keep these columns in order, without merged cells.
 
-Only items actually entered in the sheet appear in the detail view. Rows marked
-out of stock show **Not available**.
+| product | type | brand | price | unit | stock | name | category | barcode | image | keywords |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Rice | Ponni Rice | | | | | Ponni Rice | Grains & Rice | | ponni-rice.jpg | rice |
+| Rice | Ponni Rice | Brand A | 65 | 1 kg | Yes | Ponni Rice - Brand A | Grains & Rice | | brand-a.jpg | rice |
 
-### Main product images and real brand photos
+### Storekeeper guide
 
-The main product can use an AI-generated illustration, such as
-`ponni-rice.jpg`. Put that filename in the main product row's `image` cell.
-For each brand, put the filename of its real product photo in that brand
-row's `image` cell, such as `ponni-rice-rettaikili.jpg`. Place both the
-illustrations and real photos in the website's `images/` folder. Filenames
-must match exactly. The main card uses the main product image and each
-brand uses its own image in the product detail view.
+1. **Add a type:** Insert a row within the relevant product block. Fill `product`, `type`, `name` and `category`. Leave `brand` blank on this main row.
+2. **Add a brand:** Insert a row directly below its type. Repeat `product` and `type`, then fill the brand, name, price, unit, stock, category, barcode and image as applicable.
+3. **Out of stock:** Set `stock` to `No` to show **Not available**. To remove a brand permanently, delete only its brand row. Remove a type only when its associated brand rows are also removed.
+4. **Photos:** Use the exact filename in `images/`. A type may use an AI illustration while each brand uses its own real photo.
+5. **Check:** Keep product and type filled on every row. Refresh the website after the published CSV updates.
