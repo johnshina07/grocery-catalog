@@ -74,24 +74,36 @@ A mobile-friendly storefront for a local grocery shop, deployed on GitHub Pages 
 
 ## Clickable product groups
 
-Tap a catalog card to open its detail view and see the related items in a list.
-Existing rows keep their names as groups until a `product_group` is supplied.
+The catalog shows one card per main product. Tap it to see only that product's
+brand rows. The main product itself is never included in the brand count.
 
-To add brands in the Store Catalog sheet, keep the existing columns and add
-two optional headers, `product_group` and `brand`. Use one row per brand
-and pack size. Rows in the same category with the same product group appear
-together. Example values below are illustrative.
+In the Store Catalog sheet, keep the existing columns, including
+`product_group` and `brand`. A main product row has its product name in both
+`name` and `product_group`, with `brand` blank. Each brand row uses the
+same category and product group, and has a nonempty `brand`. Use a separate
+row for each pack size. Example values below are illustrative.
 
 | name | category | price | unit | stock | image | product_group | brand |
 |---|---|---:|---|---|---|---|---|
+| Toothpaste | Personal Care | | | | toothpaste.jpg | Toothpaste | |
 | Colgate Toothpaste | Personal Care | 90 | 150 g | Yes | colgate-toothpaste.jpg | Toothpaste | Colgate |
 | Pepsodent Toothpaste | Personal Care | 80 | 150 g | Yes | pepsodent-toothpaste.jpg | Toothpaste | Pepsodent |
 | Closeup Toothpaste | Personal Care | 85 | 150 g | No | closeup-toothpaste.jpg | Toothpaste | Closeup |
 
-Keep `keywords` and `barcode` if used. Give each pack its own barcode and
-photo in `images/`. For Ponni Rice, use `Ponni Rice` as the group on each
-brand row and on the existing row if its name differs. Refresh after the
-published CSV updates.
+Keep `keywords` and `barcode` if used. Barcodes are for scanning and do not
+determine the product group. Give each pack its own barcode and photo in
+`images/`. For Ponni Rice, use `Ponni Rice` as the group on the main row
+and every brand row. Refresh after the published CSV updates.
 
 Only items actually entered in the sheet appear in the detail view. Rows marked
 out of stock show **Not available**.
+
+### Main product images and real brand photos
+
+The main product can use an AI-generated illustration, such as
+`ponni-rice.jpg`. Put that filename in the main product row's `image` cell.
+For each brand, put the filename of its real product photo in that brand
+row's `image` cell, such as `ponni-rice-rettaikili.jpg`. Place both the
+illustrations and real photos in the website's `images/` folder. Filenames
+must match exactly. The main card uses the main product image and each
+brand uses its own image in the product detail view.

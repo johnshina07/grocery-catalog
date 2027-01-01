@@ -1010,10 +1010,15 @@
             key,
             name: getProductGroupName(item),
             category: String(item.category || "").trim(),
+            parent: null,
             items: []
           });
         }
-        groups.get(key).items.push(item);
+        const group = groups.get(key);
+        const isParent = !String(item.brand || "").trim() &&
+          String(item.name || "").trim().toLowerCase() === group.name.toLowerCase();
+        if (isParent && !group.parent) group.parent = item;
+        else group.items.push(item);
       }
       return groups;
     }
@@ -1039,7 +1044,7 @@
       info.className = "variant-info";
       const name = document.createElement("div");
       name.className = "variant-name";
-      name.textContent = item.brand ? item.brand + " · " + item.name : item.name;
+      name.textContent = String(item.brand || "").trim() || item.name;
       info.appendChild(name);
       const details = document.createElement("div");
       details.className = "card-unit";
@@ -1057,6 +1062,10 @@
       return row;
     }
 
+    function getRelatedItems(group) {
+      return group.items;
+    }
+
     function openProductGroup(group, selectedItem = null, fromHistory = false) {
       if (!group) return;
       const detail = document.getElementById("product-detail");
@@ -1064,14 +1073,15 @@
       if (!fromHistory && history.state?.catalogGroup !== group.key) {
         history.pushState({ catalogGroup: group.key }, "");
       }
-      const relatedItems = group.items.filter((item, index) => {
-        const isParent = index === 0 && !String(item.brand || "").trim() &&
-          String(item.name || "").trim().toLowerCase() === group.name.toLowerCase();
-        return !isParent || item === selectedItem;
-      });
+      const relatedItems = getRelatedItems(group);
       document.getElementById("product-detail-title").textContent = group.name;
+      const allBrands = relatedItems.length > 0 &&
+        relatedItems.every(item => String(item.brand || "").trim());
+      const itemLabel = allBrands
+        ? (relatedItems.length === 1 ? " brand" : " brands")
+        : (relatedItems.length === 1 ? " related item" : " related items");
       document.getElementById("product-detail-description").textContent =
-        relatedItems.length + (relatedItems.length === 1 ? " related item" : " related items") +
+        relatedItems.length + itemLabel +
         (group.category ? " · " + group.category : "");
       const variants = document.getElementById("product-variants");
       variants.replaceChildren();
@@ -1099,10 +1109,10 @@
     }
 
     function createGroupCard(group) {
-      const first = group.items[0];
-      const optionCount = group.items.length;
-      const multiple = optionCount > 1;
-      const statuses = group.items.map(item => getStockStatus(item.stock));
+      const first = group.parent || group.items[0];
+      const optionCount = getRelatedItems(group).length;
+      const multiple = optionCount > 0;
+      const statuses = (optionCount ? group.items : [first]).map(item => getStockStatus(item.stock));
       const stock = statuses.includes("in") ? "Yes"
         : statuses.includes("unknown") ? "" : "No";
       const card = createProductCard({
@@ -1115,7 +1125,7 @@
       card.classList.add("group-card");
       const hint = document.createElement("div");
       hint.className = "group-hint";
-      hint.textContent = multiple ? "View " + optionCount + " options" : "View options";
+      hint.textContent = optionCount ? "View " + optionCount + " brands" : "View details";
       card.querySelector(".card-body").appendChild(hint);
       const trigger = document.createElement("button");
       trigger.type = "button";
@@ -1573,9 +1583,12 @@
         return;
       }
 
-      const matchedItem = items.find(item =>
+      const barcodeMatches = items.filter(item =>
         String(item.barcode || "").trim() === code
       );
+      const matchedItem = barcodeMatches.find(item =>
+        String(item.brand || "").trim()
+      ) || barcodeMatches[0];
 
       if (matchedItem) {
         scanHandled = true;
