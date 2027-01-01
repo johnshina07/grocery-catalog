@@ -544,6 +544,36 @@
     .variant-info { flex: 1; min-width: 0; display: grid; gap: 3px; }
     .variant-name { font-weight: 700; }
     .variant-row.selected-variant { outline: 2px solid var(--accent); }
+    .catalog [hidden] { display: none !important; }
+    #catalog-nav { margin: 0 0 16px; }
+    #catalog-nav button { padding: 8px 14px; }
+    #catalog-title { margin: 12px 0 4px; }
+    #catalog-subtitle { color: var(--ink-secondary); margin: 0 0 14px; }
+    .catalog-detail {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .detail-image {
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      border-radius: var(--radius-md);
+      color: var(--ink-secondary);
+    }
+    .detail-image img { width: 100%; max-height: 420px; object-fit: contain; }
+    .detail-fields { margin: 12px 0 0; display: grid; gap: 10px; }
+    .detail-fields div { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 8px; }
+    .detail-fields dt { color: var(--ink-secondary); }
+    .detail-fields dd { margin: 0; overflow-wrap: anywhere; }
+    @media (max-width: 600px) {
+      .catalog-detail { grid-template-columns: 1fr; padding: 12px; gap: 12px; }
+    }
   </style>
 
   <script
@@ -624,12 +654,12 @@
   </header>
 
   <main class="catalog">
-    <section id="product-detail" aria-labelledby="product-detail-title" hidden>
-      <button id="product-back" type="button">← Back to catalog</button>
-      <h2 id="product-detail-title"></h2>
-      <p id="product-detail-description" class="rewards-note"></p>
-      <div id="product-variants"></div>
-    </section>
+      <nav id="catalog-nav" aria-label="Catalog navigation" hidden>
+        <button id="catalog-back" type="button">← Back</button>
+      </nav>
+      <h2 id="catalog-title">Products</h2>
+      <p id="catalog-subtitle"></p>
+      <section id="catalog-detail" aria-label="Product details" hidden></section>
     <div id="grid" class="grid" aria-live="polite">
       <p class="status-msg">Loading catalog…</p>
     </div>
@@ -865,7 +895,7 @@
         btn.addEventListener("click", () => {
           activeCat = category;
           updateCategoryButtons();
-          renderProducts();
+          showView(homeView());
         });
 
         catsEl.appendChild(btn);
@@ -987,227 +1017,247 @@
       return card;
     }
 
-    function getProductGroupName(item) {
-      const explicit = String(item.product_group || "").trim();
-      if (explicit) return explicit;
-      const name = String(item.name || "").trim();
-      return name || "Unnamed product";
+    // Legacy sheets use product_group. These labels provide a browsing
+    // hierarchy until the sheet supplies product and type explicitly.
+    const legacyProducts = {
+      Rice: "Ponni Rice|Idli Rice|Basmati Rice|Seeraga Samba Rice|Matta Rice|Karuppu Kavuni Rice|Mapillai Samba Rice",
+      Dal: "Toor Dal|Urad Dal|Chana Dal|Moong Dal|Masoor Dal",
+      Oil: "Sunflower Oil|Groundnut Oil|Gingelly Oil|Coconut Oil|Rice Bran Oil|Mustard Oil",
+      Wheat: "Wheat Flour|Maida",
+      Salt: "Iodized Salt|Rock Salt",
+      "Sugar & Jaggery": "Crystal Sugar|Country Sugar|Jaggery Block|Palm Jaggery",
+      "Milk & Dairy": "Toned Milk|Milk Curd|Paneer Fresh|Butter Salted|Cheese Slices|Buttermilk",
+      Spices: "Turmeric Powder|Red Chilli Powder|Coriander Powder|Pepper Powder|Cumin Seeds|Mustard Seeds|Fenugreek Seeds|Fennel Seeds|Whole Red Chilli|Asafoetida Powder",
+      Masala: "Sambar Powder|Rasam Powder|Idli Milagai Podi|Curry Masala|Biryani Masala|Chicken 65 Masala|Garam Masala",
+      Tea: "Assam Tea Dust|Green Tea Bags",
+      Coffee: "Filter Coffee Decoction|Coffee Powder Blend",
+      "Whole Pulses": "Green Moong Whole|Roasted Gram|Horse Gram|Rajma Red|White Chickpeas|Black Chana|Cowpeas White",
+      Flour: "Rice Flour|Idiyappam Flour|Ragi Flour|Gram Flour|Corn Flour",
+      Rava: "Bombay Rava|Idli Rava",
+      Poha: "Poha Thick|Poha Thin",
+      Millets: "Ragi Millet|Foxtail Millet|Little Millet|Kodo Millet|Barnyard Millet|Pearl Millet",
+      "Cooking Fats": "Cow Ghee|Vanaspati Dalda",
+      Soap: "Bath Soap",
+      "Hair Care": "Hair Oil Coconut|Shampoo Sachet Pack",
+      "Oral Care": "Toothpaste Herbal|Toothbrush Soft",
+      "Personal Care": "Face Wash|Talcum Powder|Shaving Cream|Sanitary Pads",
+      Pickle: "Mango Pickle|Lemon Pickle|Garlic Pickle|Citron Pickle",
+      Sauce: "Tomato Sauce|Green Chilli Sauce",
+      Drinks: "Pal Sarbath|Pazha Sarbath|Nannari Sarbath|Lemon Soda|Masala Soda|Banana Shake|Badam Drink Mix|Health Malt Drink|Rose Milk Syrup|Badam Milk Bottle",
+      Bakery: "Chicken Puff|Veg Puff|Egg Puff|Rusk Toast|Jam Bun",
+      Biscuits: "Salted Biscuits|Cream Biscuits|Marie Biscuits",
+      Snacks: "Samosa|Murukku Kai|Thenkuzhal|Ribbon Pakoda|Mixture Madras|Kara Boondi|Thattai|Seedai|Masala Peanuts|Banana Chips|Tapioca Chips",
+      Sweets: "Mysore Pak|Adhirasam|Laddu Boondi|Gulab Jamun Mix",
+      "Ice Cream": "Vanilla Ice Cream|Chocolate Cone|Mango Kulfi|Butterscotch Tub|Kulfi Stick|Cassata Slice|Pista Ice Cream",
+      Cleaning: "Detergent Powder|Detergent Bar|Dishwash Liquid|Dishwash Scrub|Floor Cleaner|Toilet Cleaner",
+      Household: "Mosquito Coil|Garbage Bags",
+      Pooja: "Camphor Tablets|Agarbatti Sticks|Lamp Oil Deepam|Cotton Wicks|Vibhuti Packet|Kumkum Packet|Matchbox Pack",
+      Tamarind: "Tamarind Seedless",
+      "Fresh Herbs": "Curry Leaves Pack|Coriander Leaves"
+    };
+    const legacyLookup = new Map();
+    for (const [product, types] of Object.entries(legacyProducts)) {
+      for (const type of types.split("|")) legacyLookup.set(type.toLowerCase(), product);
     }
-
-    function getProductGroupKey(item) {
-      return JSON.stringify([
-        String(item.category || "").trim().toLowerCase(),
-        getProductGroupName(item).toLowerCase()
-      ]);
+    const clean = value => String(value ?? "").trim();
+    const normalized = value => clean(value).toLowerCase();
+    function typeName(item) {
+      return clean(item.type) || clean(item.product_group) || clean(item.name);
     }
-
-    function getProductGroups() {
-      const groups = new Map();
+    function productName(item) {
+      return clean(item.product) || legacyLookup.get(normalized(typeName(item))) ||
+        clean(item.category) || typeName(item);
+    }
+    function typeKey(item) {
+      return JSON.stringify([normalized(productName(item)), normalized(typeName(item)), normalized(item.category)]);
+    }
+    function isMainRow(item) {
+      return !clean(item.brand) && normalized(item.name) === normalized(typeName(item));
+    }
+    function catalogTree() {
+      const products = new Map();
       for (const item of items) {
-        const key = getProductGroupKey(item);
-        if (!groups.has(key)) {
-          groups.set(key, {
-            key,
-            name: getProductGroupName(item),
-            category: String(item.category || "").trim(),
-            parent: null,
-            items: []
-          });
-        }
-        const group = groups.get(key);
-        const isParent = !String(item.brand || "").trim() &&
-          String(item.name || "").trim().toLowerCase() === group.name.toLowerCase();
-        if (isParent && !group.parent) group.parent = item;
-        else group.items.push(item);
+        const product = productName(item);
+        const pk = normalized(product);
+        if (!products.has(pk)) products.set(pk, { name: product, types: new Map() });
+        const types = products.get(pk).types;
+        const tk = typeKey(item);
+        if (!types.has(tk)) types.set(tk, { key: tk, name: typeName(item), main: null, brands: [] });
+        const type = types.get(tk);
+        if (isMainRow(item) && !type.main) type.main = item;
+        else type.brands.push(item);
       }
-      return groups;
+      // The explicit product column determines order in the new sheet.
+      // For the old sheet, use the proposed grocery priority above.
+      if (items.some(item => clean(item.product))) return products;
+      const ordered = new Map();
+      for (const name of Object.keys(legacyProducts)) {
+        const key = normalized(name);
+        if (products.has(key)) ordered.set(key, products.get(key));
+      }
+      for (const [key, product] of products) if (!ordered.has(key)) ordered.set(key, product);
+      return ordered;
     }
 
-    let detailScrollPosition = 0;
-
-    function createVariantRow(item, selectedItem) {
-      const row = document.createElement("div");
-      row.className = "variant-row";
-      if (item === selectedItem) row.classList.add("selected-variant");
-
-      const imageName = String(item.image || "").trim();
-      if (imageName) {
-        const img = document.createElement("img");
-        img.alt = item.name || "Product";
-        img.loading = "lazy";
-        img.src = "./images/" + imageName.split("/").map(encodeURIComponent).join("/");
-        img.addEventListener("error", () => img.remove(), { once: true });
-        row.appendChild(img);
-      }
-
-      const info = document.createElement("div");
-      info.className = "variant-info";
-      const name = document.createElement("div");
-      name.className = "variant-name";
-      name.textContent = String(item.brand || "").trim() || item.name;
-      info.appendChild(name);
-      const details = document.createElement("div");
-      details.className = "card-unit";
-      details.textContent = [
-        item.unit,
-        String(item.price || "").trim() ? "₹" + item.price : ""
-      ].filter(Boolean).join(" · ");
-      if (details.textContent) info.appendChild(details);
-      const stock = getStockStatus(item.stock);
-      const status = document.createElement("span");
-      status.className = "stock-inline " + (stock === "in" ? "is-in" : stock === "out" ? "is-out" : "is-unknown");
-      status.textContent = stock === "in" ? "In stock" : stock === "out" ? "Not available" : "Check stock";
-      info.appendChild(status);
-      row.appendChild(info);
-      return row;
+    const homeView = () => ({ level: 1 });
+    let view = homeView();
+    let searchMatches = [];
+    function typeForView(tree, state) {
+      return tree.get(state.product)?.types.get(state.type);
     }
-
-    function getRelatedItems(group) {
-      return group.items;
-    }
-
-    function openProductGroup(group, selectedItem = null, fromHistory = false) {
-      if (!group) return;
-      const detail = document.getElementById("product-detail");
-      if (detail.hidden) detailScrollPosition = window.scrollY;
-      if (!fromHistory && history.state?.catalogGroup !== group.key) {
-        history.pushState({ catalogGroup: group.key }, "");
-      }
-      const relatedItems = getRelatedItems(group);
-      document.getElementById("product-detail-title").textContent = group.name;
-      const allBrands = relatedItems.length > 0 &&
-        relatedItems.every(item => String(item.brand || "").trim());
-      const itemLabel = allBrands
-        ? (relatedItems.length === 1 ? " brand" : " brands")
-        : (relatedItems.length === 1 ? " related item" : " related items");
-      document.getElementById("product-detail-description").textContent =
-        relatedItems.length + itemLabel +
-        (group.category ? " · " + group.category : "");
-      const variants = document.getElementById("product-variants");
-      variants.replaceChildren();
-      if (!relatedItems.length) {
-        const empty = document.createElement("p");
-        empty.className = "rewards-note";
-        empty.textContent = "No related items added yet.";
-        variants.appendChild(empty);
-      }
-      for (const item of relatedItems) {
-        variants.appendChild(createVariantRow(item, selectedItem));
-      }
-      grid.hidden = true;
-      detail.hidden = false;
+    function showView(state, push = true) {
+      if (push) history.pushState({ catalogView: state }, "");
+      view = state;
+      searchInput.value = "";
+      renderProducts();
       window.scrollTo(0, 0);
     }
-
-    function closeProductGroup(restoreScroll = false, fromHistory = false) {
-      const detail = document.getElementById("product-detail");
-      if (detail.hidden) return;
-      detail.hidden = true;
-      grid.hidden = false;
-      if (!fromHistory && history.state?.catalogGroup) history.replaceState(null, "");
-      if (restoreScroll) window.scrollTo(0, detailScrollPosition);
+    function openItem(item, forceDetail = false) {
+      const product = normalized(productName(item));
+      const type = typeKey(item);
+      const index = items.indexOf(item);
+      const base = { product, type };
+      // Build the same back path for search and scans as for normal browsing.
+      history.replaceState({ catalogView: homeView() }, "");
+      view = homeView();
+      showView({ level: 2, product });
+      showView({ level: 3, ...base });
+      if (forceDetail || !isMainRow(item)) showView({ level: 4, ...base, index });
     }
-
-    function createGroupCard(group) {
-      const first = group.parent || group.items[0];
-      const optionCount = getRelatedItems(group).length;
-      const multiple = optionCount > 0;
-      const statuses = (optionCount ? group.items : [first]).map(item => getStockStatus(item.stock));
-      const stock = statuses.includes("in") ? "Yes"
-        : statuses.includes("unknown") ? "" : "No";
-      const card = createProductCard({
-        ...first,
-        name: group.name,
-        price: multiple ? "" : first.price,
-        unit: multiple ? "" : first.unit,
-        stock
-      });
+    function makeCard(label, subtitle, image, onClick, stock = "") {
+      const card = createProductCard({ name: label, unit: subtitle, image, stock });
       card.classList.add("group-card");
-      const hint = document.createElement("div");
-      hint.className = "group-hint";
-      hint.textContent = optionCount ? "View " + optionCount + " brands" : "View details";
-      card.querySelector(".card-body").appendChild(hint);
-      const trigger = document.createElement("button");
-      trigger.type = "button";
-      trigger.className = "group-trigger";
-      trigger.setAttribute("aria-label", "Open " + group.name);
-      trigger.addEventListener("click", () => openProductGroup(group));
-      card.appendChild(trigger);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "group-trigger";
+      button.setAttribute("aria-label", "Open " + label);
+      button.addEventListener("click", onClick);
+      card.appendChild(button);
       return card;
     }
-
-    function getSearchWords(value) {
-      return String(value ?? "").normalize("NFKC").toLowerCase()
-        .match(/[\p{L}\p{N}]+/gu) || [];
+    function brandCard(item) {
+      const card = createProductCard({ ...item, name: clean(item.brand) || item.name });
+      card.classList.add("group-card");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "group-trigger";
+      button.setAttribute("aria-label", "View " + item.name);
+      button.addEventListener("click", () => showView({
+        level: 4, product: normalized(productName(item)), type: typeKey(item), index: items.indexOf(item)
+      }));
+      card.appendChild(button);
+      return card;
     }
-
+    function renderFullDetail(item) {
+      const section = document.getElementById("catalog-detail");
+      section.replaceChildren();
+      const layout = document.createElement("div");
+      layout.className = "catalog-detail";
+      const media = document.createElement("div");
+      media.className = "detail-image";
+      media.textContent = "Image unavailable";
+      if (clean(item.image)) {
+        const img = document.createElement("img");
+        img.alt = item.name;
+        img.src = "./images/" + item.image.split("/").map(encodeURIComponent).join("/");
+        img.addEventListener("load", () => { media.textContent = ""; media.appendChild(img); }, { once: true });
+        img.addEventListener("error", () => { media.textContent = "Image unavailable"; }, { once: true });
+        media.appendChild(img);
+      }
+      const content = document.createElement("div");
+      const heading = document.createElement("h3");
+      heading.textContent = item.name;
+      content.appendChild(heading);
+      const stock = getStockStatus(item.stock);
+      const fields = document.createElement("dl");
+      fields.className = "detail-fields";
+      for (const [label, value] of [
+        ["Brand", item.brand || "—"], ["Price", item.price ? "₹" + item.price : "—"],
+        ["Unit", item.unit || "—"], ["Stock", stock === "in" ? "In stock" : stock === "out" ? "Not available" : "Check stock"],
+        ["Category", item.category || "—"], ["Barcode", item.barcode || "—"]
+      ]) {
+        const row = document.createElement("div");
+        const term = document.createElement("dt");
+        const description = document.createElement("dd");
+        term.textContent = label;
+        description.textContent = value;
+        if (label === "Stock") description.className = "stock-inline " + (stock === "in" ? "is-in" : stock === "out" ? "is-out" : "is-unknown");
+        row.append(term, description);
+        fields.appendChild(row);
+      }
+      content.appendChild(fields);
+      layout.append(media, content);
+      section.appendChild(layout);
+    }
+    function getSearchWords(value) {
+      return String(value ?? "").normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+    }
     function renderProducts() {
-      closeProductGroup();
-      const query = searchInput.value.toLowerCase().trim();
-      const queryWords = getSearchWords(query);
-
-      clearBtn.classList.toggle(
-        "has-filter",
-        Boolean(query) || activeCat !== "All"
-      );
-
-      if (catalogState === "loading") {
-        showStatus("Loading catalog…");
-        return;
-      }
-
-      if (catalogState === "error") {
-        showStatus("Unable to load catalog right now.");
-        return;
-      }
-
-      let filtered = items.filter(item => {
-        const category = String(item.category || "").trim();
-
-        const matchesCategory =
-          activeCat === "All" || category === activeCat;
-
-        const searchableWords = getSearchWords([
-          item.name,
-          item.brand,
-          getProductGroupName(item),
-          item.keywords,
-          item.barcode,
-          item.unit
-        ].filter(Boolean).join(" "));
-
-        return matchesCategory && queryWords.every(word =>
-          searchableWords.some(candidate => candidate.startsWith(word))
-        );
-      });
-
-      if (!filtered.length && queryWords.length) {
-        filtered = items.filter(item => {
-          const category = String(item.category || "").trim();
-          const categoryWords = getSearchWords(category);
-          return (activeCat === "All" || category === activeCat)
-            && queryWords.every(word =>
-              categoryWords.some(candidate => candidate.startsWith(word))
-            );
-        });
-      }
-
-      if (!filtered.length) {
-        showStatus(
-          items.length ? "No matching items." : "Catalog is empty."
-        );
-        return;
-      }
-
+      const title = document.getElementById("catalog-title");
+      const subtitle = document.getElementById("catalog-subtitle");
+      const nav = document.getElementById("catalog-nav");
+      const detail = document.getElementById("catalog-detail");
+      const query = clean(searchInput.value);
+      clearBtn.classList.toggle("has-filter", Boolean(query) || activeCat !== "All");
+      nav.hidden = !query && view.level === 1;
+      grid.hidden = false;
+      detail.hidden = true;
+      if (catalogState === "loading") { showStatus("Loading catalog…"); return; }
+      if (catalogState === "error") { showStatus("Unable to load catalog right now."); return; }
+      const tree = catalogTree();
+      const inCategory = item => activeCat === "All" || item.category === activeCat;
+      const visibleType = type => [type.main, ...type.brands].some(item => item && inCategory(item));
       const fragment = document.createDocumentFragment();
-      const matchingKeys = new Set(filtered.map(getProductGroupKey));
-      for (const group of getProductGroups().values()) {
-        if (matchingKeys.has(group.key)) {
-          fragment.appendChild(createGroupCard(group));
+      if (query) {
+        const words = getSearchWords(query);
+        const matches = items.filter(item => inCategory(item) && words.length && words.every(word =>
+          getSearchWords([item.name, item.brand, productName(item), typeName(item), item.category, item.keywords, item.barcode, item.unit].join(" "))
+            .some(candidate => candidate.startsWith(word))));
+        searchMatches = matches;
+        title.textContent = "Search results";
+        subtitle.textContent = matches.length + " matching rows";
+        for (const item of matches) fragment.appendChild(makeCard(
+          item.name, [item.brand, item.unit, item.price ? "₹" + item.price : ""].filter(Boolean).join(" · "),
+          item.image, () => openItem(item), item.stock
+        ));
+      } else if (view.level === 1) {
+        title.textContent = "Products";
+        subtitle.textContent = "Choose a product group";
+        for (const [key, product] of tree) {
+          const types = [...product.types.values()].filter(visibleType);
+          if (!types.length) continue;
+          const image = types.find(type => clean(type.main?.image))?.main.image || "";
+          fragment.appendChild(makeCard(product.name, types.length + " types", image,
+            () => showView({ level: 2, product: key })));
         }
+      } else if (view.level === 2) {
+        const product = tree.get(view.product);
+        if (!product) { showView(homeView(), false); return; }
+        title.textContent = product.name;
+        subtitle.textContent = "Choose a type";
+        for (const type of product.types.values()) {
+          if (!visibleType(type)) continue;
+          fragment.appendChild(makeCard(type.name, type.brands.length + " brands", type.main?.image || "",
+            () => showView({ level: 3, product: view.product, type: type.key })));
+        }
+      } else if (view.level === 3) {
+        const type = typeForView(tree, view);
+        if (!type) { showView(homeView(), false); return; }
+        title.textContent = type.name;
+        subtitle.textContent = "Choose a brand";
+        for (const item of type.brands) if (inCategory(item)) fragment.appendChild(brandCard(item));
+      } else if (view.level === 4) {
+        const item = items[view.index];
+        if (!item || typeKey(item) !== view.type) { showView(homeView(), false); return; }
+        title.textContent = "Product details";
+        subtitle.textContent = "";
+        grid.hidden = true;
+        detail.hidden = false;
+        renderFullDetail(item);
+        return;
       }
-
       grid.replaceChildren(fragment);
+      if (!grid.childElementCount) showStatus(query ? "No matching items." : "No items available.");
     }
 
     async function loadCatalog() {
@@ -1223,12 +1273,9 @@
         items = parseCSV(csv).filter(item => item.name);
         catalogState = "ready";
 
+        view = history.state?.catalogView || homeView();
         renderCategories();
         renderProducts();
-        const savedGroup = history.state?.catalogGroup;
-        if (savedGroup) {
-          openProductGroup(getProductGroups().get(savedGroup), null, true);
-        }
       } catch (error) {
         console.error("Catalog loading failed:", error);
 
@@ -1300,16 +1347,28 @@
       if (!rewardsDialog.open) rewardsDialog.showModal();
     }
 
-    document.getElementById("product-back").addEventListener("click", () => {
-      if (history.state?.catalogGroup) history.back();
-      else closeProductGroup(true);
+    document.getElementById("catalog-back").addEventListener("click", () => {
+      if (clean(searchInput.value)) {
+        searchInput.value = "";
+        renderProducts();
+      } else if (view.level > 1 && history.state?.catalogView) {
+        history.back();
+      } else {
+        showView(homeView(), false);
+      }
     });
     window.addEventListener("popstate", event => {
-      const group = event.state?.catalogGroup
-        ? getProductGroups().get(event.state.catalogGroup)
-        : null;
-      if (group) openProductGroup(group, null, true);
-      else closeProductGroup(true, true);
+      showView(event.state?.catalogView || homeView(), false);
+    });
+    searchInput.addEventListener("keydown", event => {
+      if (event.key !== "Enter" || !clean(searchInput.value)) return;
+      event.preventDefault();
+      const query = normalized(searchInput.value);
+      const exact = searchMatches.filter(item =>
+        [item.name, item.brand, item.barcode].some(value => normalized(value) === query)
+      );
+      if (exact.length === 1) openItem(exact[0], normalized(exact[0].barcode) === query);
+      else if (searchMatches.length === 1) openItem(searchMatches[0]);
     });
     document.getElementById("rewards-open").addEventListener("click", openRewards);
     document.getElementById("rewards-close").addEventListener("click", () => rewardsDialog.close());
@@ -1336,14 +1395,20 @@
       renderRewards();
     });
 
-    searchInput.addEventListener("input", renderProducts);
+    searchInput.addEventListener("input", () => {
+      if (clean(searchInput.value) && activeCat !== "All") {
+        activeCat = "All";
+        updateCategoryButtons();
+      }
+      renderProducts();
+    });
 
     clearBtn.addEventListener("click", () => {
       activeCat = "All";
       searchInput.value = "";
 
       updateCategoryButtons();
-      renderProducts();
+      showView(homeView());
     });
 
     function syncTorchUI(state) {
@@ -1573,7 +1638,7 @@
           searchInput.value = "";
 
           updateCategoryButtons();
-          renderProducts();
+          showView(homeView());
 
           void stopScanner();
           return;
@@ -1593,13 +1658,10 @@
       if (matchedItem) {
         scanHandled = true;
         activeCat = "All";
-        searchInput.value = matchedItem.name;
-
         updateCategoryButtons();
-        renderProducts();
 
         void stopScanner();
-        openProductGroup(getProductGroups().get(getProductGroupKey(matchedItem)), matchedItem);
+        openItem(matchedItem, true);
       } else {
         scanMsg.textContent = `No matching product for ${code}.`;
       }
