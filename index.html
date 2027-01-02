@@ -824,9 +824,21 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .demo-chip.is-staff {
+      color: #ffffff;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .demo-chip.is-muted {
       color: var(--ink-secondary);
       background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      border-color: var(--border);
     }
 
     #rewards-close {
@@ -919,13 +931,304 @@
     }
 
     #rewards-qr {
-      display: block;
-      width: 136px;
-      height: 136px;
-      padding: 6px;
+      display: grid;
+      place-items: center;
+      width: 164px;
+      height: 164px;
+      padding: 8px;
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
+    }
+
+    #rewards-qr svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .rewards-qr-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      word-break: break-all;
+    }
+
+    .rewards-card-panel {
+      display: grid;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+    }
+
+    .rewards-card-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      font-size: 12.5px;
+    }
+
+    .rewards-card-strip strong {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+    }
+
+    .rewards-link-btn {
+      padding: 3px 6px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .rewards-link-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .rewards-link-btn.is-muted {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .rewards-input-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .rewards-inline-input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      padding: 0 11px;
+      font-size: 15px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .rewards-primary-btn {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rewards-primary-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .rewards-scan-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .rewards-scan-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .rewards-secondary-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border-color: var(--border-strong);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .loyalty-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .loyalty-progress-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .loyalty-refresh {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .loyalty-refresh:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .tx-list {
+      display: grid;
+      gap: 6px;
+    }
+
+    .tx-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+
+    .tx-info {
+      min-width: 0;
+      display: grid;
+      gap: 2px;
+    }
+
+    .tx-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .tx-date {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .tx-pts {
+      font-size: 13.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tx-pts.is-earn {
+      color: var(--accent);
+    }
+
+    .tx-pts.is-redeem {
+      color: var(--danger);
+    }
+
+    .rewards-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .rewards-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .staff-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 12.5px;
+      color: var(--accent);
+    }
+
+    .staff-bar span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .staff-customer-card {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #14532d 0%, #1c6b3b 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .staff-customer-meta {
+      min-width: 0;
+      display: grid;
+      gap: 2px;
+    }
+
+    .staff-customer-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .staff-customer-pts {
+      font-size: 20px;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .earn-preview {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      min-height: 1.2em;
+    }
+
+    .rewards-empty {
+      margin: 0;
+      padding: 12px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      background: var(--bg);
     }
 
     .rewards-section-title {
@@ -1106,45 +1409,9 @@
       gap: 8px;
     }
 
-    #rewards-form {
-      display: grid;
-      gap: 8px;
-    }
-
-    #rewards-form label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-    }
-
     .rewards-form-row {
       display: flex;
       gap: 8px;
-    }
-
-    #rewards-form input {
-      flex: 1;
-      min-width: 0;
-      height: 40px;
-      padding: 0 11px;
-      font-size: 15px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      color: var(--ink);
-    }
-
-    #rewards-form button {
-      height: 40px;
-      padding: 0 14px;
-      border-radius: var(--radius-sm);
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
     }
 
     .rewards-footer {
@@ -1152,23 +1419,6 @@
       gap: 8px;
       padding-top: 8px;
       border-top: 1px solid var(--border);
-    }
-
-    #rewards-reset {
-      justify-self: start;
-      min-height: 36px;
-      padding: 0 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      border-color: var(--border-strong);
-    }
-
-    .rewards-disclaimer {
-      margin: 0;
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      line-height: 1.4;
     }
 
     @media (hover: hover) {
@@ -1258,6 +1508,16 @@
   <script
     id="html5-qrcode-script"
     src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"
+    defer
+  ></script>
+  <script
+    id="supabase-js-script"
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+    defer
+  ></script>
+  <script
+    id="qrcode-gen-script"
+    src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"
     defer
   ></script>
 </head>
@@ -1373,69 +1633,179 @@
       <div class="rewards-heading">
         <div class="rewards-title-group">
           <h2 id="rewards-title">Store Rewards</h2>
-          <span class="demo-chip">Demo</span>
+          <span id="rewards-mode-chip" class="demo-chip is-muted">Card</span>
         </div>
         <button id="rewards-close" type="button">Close</button>
       </div>
 
-      <div class="loyalty-card">
-        <div class="loyalty-top">
-          <div>
-            <div class="loyalty-label">Your loyalty balance</div>
-            <div id="rewards-balance">0 points</div>
-          </div>
-          <span class="earn-pill">1 point per ₹10 spent</span>
-        </div>
-        <div class="loyalty-progress">
-          <div class="progress-track">
-            <div id="loyalty-progress-fill" class="progress-fill" style="width: 0%"></div>
-          </div>
-          <div id="loyalty-progress-text" class="loyalty-progress-text">
-            Earn 80 points to unlock 1 kg Iodized Salt
-          </div>
-        </div>
-      </div>
-
-      <div class="rewards-qr-card">
-        <svg id="rewards-qr" viewBox="0 0 29 29" role="img" aria-label="Customer rewards QR code" shape-rendering="crispEdges">
-          <rect width="29" height="29" fill="white"></rect>
-          <path fill="black" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM24 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM22 12h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM5 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM24 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM22 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM4 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM24 22h1v1h-1zM4 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM23 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z"></path>
-        </svg>
-        <p class="rewards-note">Scan this customer QR with the catalog scanner to open rewards. Scanning alone does not add points.</p>
-      </div>
-
       <p id="rewards-status" class="rewards-status" role="status" aria-live="polite" hidden></p>
 
-      <div>
-        <h3 class="rewards-section-title">Free products</h3>
-        <div id="reward-list" class="reward-list"></div>
-      </div>
-
-      <div class="shopkeeper-card">
-        <h3 class="rewards-section-title" style="margin:0;">Add purchase points</h3>
-        <form id="rewards-form">
-          <label for="purchase-amount">Confirmed purchase amount (₹)</label>
+      <!-- Customer View -->
+      <section id="rewards-customer-view" class="rewards-stack" aria-label="Customer rewards">
+        <form id="card-token-form" class="rewards-card-panel">
+          <label class="rewards-input-label" for="card-token-input">Enter your Store Rewards card code</label>
           <div class="rewards-form-row">
-            <input id="purchase-amount" type="number" min="10" step="1" inputmode="numeric" required placeholder="e.g. 100">
-            <button type="submit">Add points</button>
+            <input
+              id="card-token-input"
+              class="rewards-inline-input"
+              type="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              placeholder="e.g. SC-1001"
+              required
+            />
+            <button id="card-token-submit" class="rewards-primary-btn" type="submit">Load Card</button>
           </div>
+          <p class="rewards-note">Save your card code on this device, or open your link (<code>?card=SC-...</code>) anytime.</p>
         </form>
-        <p class="rewards-note">Earn 1 point per ₹10 spent, rounded down.</p>
-      </div>
 
-      <div class="rewards-footer">
-        <div id="rewards-reset-wrap">
-          <button id="rewards-reset" type="button">Reset demo points</button>
-          <div id="rewards-reset-confirm" class="inline-confirm" hidden>
-            <span>Reset points on this device to 0?</span>
-            <div class="inline-confirm-actions">
-              <button id="rewards-reset-yes" class="btn-confirm is-danger" type="button">Reset</button>
-              <button id="rewards-reset-cancel" class="btn-cancel" type="button">Cancel</button>
+        <div id="customer-card-strip" class="rewards-card-strip" hidden>
+          <span>Card: <strong id="customer-card-label"></strong></span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button id="customer-change-card" class="rewards-link-btn" type="button">Change</button>
+            <button id="customer-clear-card" class="rewards-link-btn is-muted" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div id="customer-loaded-panel" class="rewards-stack" hidden>
+          <div class="loyalty-card">
+            <div class="loyalty-top">
+              <div>
+                <div id="customer-name-label" class="loyalty-label">Your loyalty balance</div>
+                <div id="rewards-balance">0 points</div>
+              </div>
+              <span class="earn-pill">1 pt / ₹10 spent</span>
+            </div>
+            <div class="loyalty-progress">
+              <div class="progress-track">
+                <div id="loyalty-progress-fill" class="progress-fill" style="width: 0%"></div>
+              </div>
+              <div class="loyalty-actions">
+                <span id="loyalty-progress-text" class="loyalty-progress-text">Loading rewards…</span>
+                <button id="customer-refresh-btn" class="loyalty-refresh" type="button">Refresh</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rewards-qr-card">
+            <div id="rewards-qr" role="img" aria-label="Customer rewards QR code"></div>
+            <div id="rewards-qr-text" class="rewards-qr-code">SC-REWARD:</div>
+            <p class="rewards-note">Show this QR at checkout so the shopkeeper can add points or redeem a reward.</p>
+          </div>
+
+          <div>
+            <h3 class="rewards-section-title">Free products</h3>
+            <div id="reward-list" class="reward-list"></div>
+          </div>
+
+          <div>
+            <h3 class="rewards-section-title">Transaction history</h3>
+            <div id="rewards-history" class="tx-list"></div>
+          </div>
+        </div>
+
+        <div class="rewards-footer">
+          <div class="rewards-footer-row">
+            <button id="open-staff-link" class="rewards-link-btn is-muted" type="button">Shopkeeper Login</button>
+            <span class="rewards-note">Live Supabase rewards</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shopkeeper View -->
+      <section id="rewards-staff-view" class="rewards-stack" aria-label="Shopkeeper rewards console" hidden>
+        <form id="staff-login-form" class="shopkeeper-card">
+          <h3 class="rewards-section-title" style="margin:0;">Shopkeeper Sign In</h3>
+          <label class="rewards-input-label" for="staff-email">Email</label>
+          <input id="staff-email" class="rewards-inline-input" type="email" autocomplete="email" placeholder="staff@store.com" required />
+          <label class="rewards-input-label" for="staff-password">Password</label>
+          <input id="staff-password" class="rewards-inline-input" type="password" autocomplete="current-password" placeholder="Password" required />
+          <button id="staff-login-btn" class="rewards-primary-btn" type="submit" style="width:100%;">Sign In</button>
+        </form>
+
+        <div id="staff-console-panel" class="rewards-stack" hidden>
+          <div class="staff-bar">
+            <span id="staff-email-badge">Signed in</span>
+            <button id="staff-signout-btn" class="rewards-secondary-btn" type="button" style="min-height:30px;padding:0 10px;font-size:12px;">Sign out</button>
+          </div>
+
+          <button id="staff-scan-btn" class="rewards-scan-btn" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+              <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+              <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+              <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+              <path d="M7 12h10" />
+            </svg>
+            <span>Scan Customer QR</span>
+          </button>
+
+          <form id="staff-lookup-form" class="rewards-form-row">
+            <input
+              id="staff-lookup-input"
+              class="rewards-inline-input"
+              type="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              placeholder="Or enter SC-1001"
+              aria-label="Customer QR code"
+              required
+            />
+            <button id="staff-lookup-btn" class="rewards-secondary-btn" type="submit" style="height:40px;">Lookup</button>
+          </form>
+
+          <div id="staff-customer-panel" class="rewards-stack" hidden>
+            <div class="staff-customer-card">
+              <div class="staff-customer-meta">
+                <strong id="staff-customer-name">Customer Card</strong>
+                <span id="staff-customer-code" class="staff-customer-code"></span>
+              </div>
+              <div style="text-align:right;">
+                <div id="staff-customer-pts" class="staff-customer-pts">0 pts</div>
+                <button id="staff-refresh-btn" class="loyalty-refresh" type="button" style="margin-top:4px;">Refresh</button>
+              </div>
+            </div>
+
+            <div class="shopkeeper-card">
+              <h3 class="rewards-section-title" style="margin:0;">Earn points</h3>
+              <form id="staff-earn-form">
+                <label class="rewards-input-label" for="purchase-amount">Purchase amount (₹)</label>
+                <div class="rewards-form-row" style="margin-top:4px;">
+                  <input id="purchase-amount" class="rewards-inline-input" type="number" min="1" step="1" inputmode="numeric" required placeholder="e.g. 150" />
+                  <button id="staff-earn-prepare" class="rewards-primary-btn" type="submit">Add Points</button>
+                </div>
+              </form>
+              <div id="staff-earn-preview" class="earn-preview"></div>
+              <div id="staff-earn-confirm" class="inline-confirm" hidden>
+                <span id="staff-earn-confirm-text"></span>
+                <div class="inline-confirm-actions">
+                  <button id="staff-earn-yes" class="btn-confirm" type="button">Confirm</button>
+                  <button id="staff-earn-cancel" class="btn-cancel" type="button">Cancel</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="rewards-section-title">Redeem reward</h3>
+              <div id="staff-reward-list" class="reward-list"></div>
+            </div>
+
+            <div>
+              <h3 class="rewards-section-title">Recent transactions</h3>
+              <div id="staff-history" class="tx-list"></div>
             </div>
           </div>
         </div>
-        <p class="rewards-disclaimer">Preview only — points are stored locally on this device and cannot be redeemed for real purchases.</p>
-      </div>
+
+        <div class="rewards-footer">
+          <div class="rewards-footer-row">
+            <button id="back-to-customer-link" class="rewards-link-btn" type="button">← Back to Customer View</button>
+            <span class="rewards-note">Staff access</span>
+          </div>
+        </div>
+      </section>
     </div>
   </dialog>
 
@@ -2414,48 +2784,119 @@
       }
     }
 
-    // Store Rewards (localStorage demo)
+    // Store Rewards (Supabase JS v2)
+    const SUPABASE_URL = "https://fpuxmgdueadxmdcyiiap.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_Op7mQDJPDBfHMaJ5hTtbnQ_H9pIq0TI";
+    const REWARD_QR_PREFIX = "SC-REWARD:";
+    const rewardCardStorageKey = "store-catalog-reward-card-v1";
+
     const rewardsDialog = document.getElementById("rewards-dialog");
+    const rewardsTitle = document.getElementById("rewards-title");
+    const rewardsModeChip = document.getElementById("rewards-mode-chip");
+    const rewardsStatus = document.getElementById("rewards-status");
+
+    const customerViewEl = document.getElementById("rewards-customer-view");
+    const cardTokenForm = document.getElementById("card-token-form");
+    const cardTokenInput = document.getElementById("card-token-input");
+    const customerCardStrip = document.getElementById("customer-card-strip");
+    const customerCardLabel = document.getElementById("customer-card-label");
+    const customerChangeCardBtn = document.getElementById("customer-change-card");
+    const customerClearCardBtn = document.getElementById("customer-clear-card");
+    const customerLoadedPanel = document.getElementById("customer-loaded-panel");
+    const customerNameLabel = document.getElementById("customer-name-label");
     const rewardsBalance = document.getElementById("rewards-balance");
     const loyaltyProgressFill = document.getElementById("loyalty-progress-fill");
     const loyaltyProgressText = document.getElementById("loyalty-progress-text");
+    const customerRefreshBtn = document.getElementById("customer-refresh-btn");
+    const rewardsQrEl = document.getElementById("rewards-qr");
+    const rewardsQrTextEl = document.getElementById("rewards-qr-text");
     const rewardList = document.getElementById("reward-list");
-    const rewardsStatus = document.getElementById("rewards-status");
+    const rewardsHistoryEl = document.getElementById("rewards-history");
+    const openStaffLink = document.getElementById("open-staff-link");
+
+    const staffViewEl = document.getElementById("rewards-staff-view");
+    const staffLoginForm = document.getElementById("staff-login-form");
+    const staffEmailInput = document.getElementById("staff-email");
+    const staffPasswordInput = document.getElementById("staff-password");
+    const staffLoginBtn = document.getElementById("staff-login-btn");
+    const staffConsolePanel = document.getElementById("staff-console-panel");
+    const staffEmailBadge = document.getElementById("staff-email-badge");
+    const staffSignoutBtn = document.getElementById("staff-signout-btn");
+    const staffScanBtn = document.getElementById("staff-scan-btn");
+    const staffLookupForm = document.getElementById("staff-lookup-form");
+    const staffLookupInput = document.getElementById("staff-lookup-input");
+    const staffCustomerPanel = document.getElementById("staff-customer-panel");
+    const staffCustomerName = document.getElementById("staff-customer-name");
+    const staffCustomerCode = document.getElementById("staff-customer-code");
+    const staffCustomerPts = document.getElementById("staff-customer-pts");
+    const staffRefreshBtn = document.getElementById("staff-refresh-btn");
+    const staffEarnForm = document.getElementById("staff-earn-form");
     const purchaseAmount = document.getElementById("purchase-amount");
-    const rewardsResetBtn = document.getElementById("rewards-reset");
-    const rewardsResetConfirm = document.getElementById("rewards-reset-confirm");
+    const staffEarnPreview = document.getElementById("staff-earn-preview");
+    const staffEarnConfirm = document.getElementById("staff-earn-confirm");
+    const staffEarnConfirmText = document.getElementById("staff-earn-confirm-text");
+    const staffEarnYes = document.getElementById("staff-earn-yes");
+    const staffEarnCancel = document.getElementById("staff-earn-cancel");
+    const staffRewardList = document.getElementById("staff-reward-list");
+    const staffHistoryEl = document.getElementById("staff-history");
+    const backToCustomerLink = document.getElementById("back-to-customer-link");
 
-    const rewardStorageKey = "store-catalog-rewards-demo-v1";
-    const rewardProducts = [
-      { name: "1 kg Iodized Salt", points: 80 },
-      { name: "1 kg Crystal Sugar", points: 100 },
-      { name: "1 L Sunflower Oil", points: 300 },
-      { name: "1 kg Ponni Rice", points: 350 }
-    ];
+    let supabaseClient = null;
+    let authSubscribed = false;
+    let staffSession = null;
+    let rewardsMode = "customer"; // "customer" | "staff"
+    let staffScanMode = false;
+    let rewardsBusy = false;
 
-    let pendingRedeemIndex = null;
-    let pendingReset = false;
+    let savedCardCode = loadSavedCardCode();
+    let editingCardToken = !savedCardCode;
+    let customerData = null;
+    let staffCustomerData = null;
+    let pendingEarnAmount = null;
+    let pendingRedeemId = null;
 
-    function loadDemoPoints() {
+    function loadSavedCardCode() {
       try {
-        const value = Number(localStorage.getItem(rewardStorageKey));
-        return Number.isSafeInteger(value) && value >= 0 ? value : 0;
+        return normalizeRewardToken(localStorage.getItem(rewardCardStorageKey) || "");
       } catch (_) {
-        return 0;
+        return "";
       }
     }
 
-    let demoPoints = loadDemoPoints();
-
-    function saveDemoPoints() {
+    function saveCardCode(code) {
+      savedCardCode = normalizeRewardToken(code);
       try {
-        localStorage.setItem(rewardStorageKey, String(demoPoints));
-      } catch (_) {
-        setRewardsStatus(
-          "Device storage is unavailable. Points will last until this page closes.",
-          true
-        );
+        if (savedCardCode) {
+          localStorage.setItem(rewardCardStorageKey, savedCardCode);
+        } else {
+          localStorage.removeItem(rewardCardStorageKey);
+        }
+      } catch (_) {}
+    }
+
+    function normalizeRewardToken(raw) {
+      const value = clean(raw);
+      if (!value) return "";
+      if (value.toUpperCase().startsWith(REWARD_QR_PREFIX)) {
+        return value.slice(REWARD_QR_PREFIX.length).trim();
       }
+      return value;
+    }
+
+    function extractRewardQrToken(rawText) {
+      const value = clean(rawText);
+      if (!value) return "";
+      if (value.toUpperCase().startsWith(REWARD_QR_PREFIX)) {
+        return value.slice(REWARD_QR_PREFIX.length).trim();
+      }
+      try {
+        const parsedUrl = new URL(value);
+        const cardParam = parsedUrl.searchParams.get("card");
+        if (cardParam && /^SC-[A-Z0-9_-]+$/i.test(cardParam.trim())) {
+          return cardParam.trim();
+        }
+      } catch (_) {}
+      return "";
     }
 
     function setRewardsStatus(message, isWarning = false) {
@@ -2470,34 +2911,324 @@
       rewardsStatus.hidden = false;
     }
 
-    function updateResetControls() {
-      rewardsResetBtn.hidden = pendingReset;
-      rewardsResetConfirm.hidden = !pendingReset;
+    function getSupabaseClient() {
+      if (supabaseClient) return supabaseClient;
+      if (typeof window.supabase?.createClient !== "function") {
+        return null;
+      }
+      supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+      );
+      if (!authSubscribed) {
+        authSubscribed = true;
+        supabaseClient.auth.onAuthStateChange((_event, session) => {
+          staffSession = session || null;
+          updateRewardsChrome();
+          if (rewardsMode === "staff") {
+            renderStaffView();
+          }
+        });
+      }
+      return supabaseClient;
     }
 
-    function renderRewards() {
-      rewardsBalance.textContent =
-        demoPoints.toLocaleString("en-IN") + (demoPoints === 1 ? " point" : " points");
+    async function waitForSupabaseClient(timeoutMs = 5000) {
+      const existing = getSupabaseClient();
+      if (existing) return existing;
+      const start = Date.now();
+      while (Date.now() - start < timeoutMs) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+        const client = getSupabaseClient();
+        if (client) return client;
+      }
+      return null;
+    }
 
-      const nextReward = rewardProducts.find(r => demoPoints < r.points);
-      if (nextReward) {
-        const pct = Math.max(0, Math.min(100, Math.round((demoPoints / nextReward.points) * 100)));
-        const remaining = nextReward.points - demoPoints;
-        loyaltyProgressFill.style.width = pct + "%";
-        loyaltyProgressText.textContent =
-          `${remaining} more ${remaining === 1 ? "point" : "points"} to unlock ${nextReward.name}`;
-      } else {
-        loyaltyProgressFill.style.width = "100%";
-        loyaltyProgressText.textContent = "All free product rewards are unlocked!";
+    async function syncStaffSession() {
+      const client = getSupabaseClient();
+      if (!client) return null;
+      try {
+        const { data, error } = await client.auth.getSession();
+        if (!error) {
+          staffSession = data?.session || null;
+        }
+      } catch (_) {}
+      updateRewardsChrome();
+      return staffSession;
+    }
+
+    function renderQrSvg(container, payload) {
+      container.replaceChildren();
+      if (!payload) return;
+
+      if (typeof window.qrcode !== "function") {
+        const fallback = document.createElement("span");
+        fallback.className = "rewards-note";
+        fallback.textContent = "QR unavailable offline";
+        container.appendChild(fallback);
+        const qrScript = document.getElementById("qrcode-gen-script");
+        if (qrScript) {
+          qrScript.addEventListener("load", () => {
+            if (rewardsQrTextEl.textContent === payload) {
+              renderQrSvg(container, payload);
+            }
+          }, { once: true });
+        }
+        return;
       }
 
-      updateResetControls();
-      rewardList.replaceChildren();
+      try {
+        const qr = window.qrcode(0, "M");
+        qr.addData(payload);
+        qr.make();
+        const count = qr.getModuleCount();
+        const quiet = 2;
+        const size = count + quiet * 2;
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
+        svg.setAttribute("shape-rendering", "crispEdges");
+        svg.setAttribute("aria-label", `QR code for ${payload}`);
 
-      rewardProducts.forEach((reward, index) => {
-        const ready = demoPoints >= reward.points;
-        const pct = Math.max(0, Math.min(100, Math.round((demoPoints / reward.points) * 100)));
-        const remaining = Math.max(0, reward.points - demoPoints);
+        const bg = document.createElementNS(svgNS, "rect");
+        bg.setAttribute("width", String(size));
+        bg.setAttribute("height", String(size));
+        bg.setAttribute("fill", "#ffffff");
+        svg.appendChild(bg);
+
+        let d = "";
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) {
+              d += `M${c + quiet} ${r + quiet}h1v1h-1z`;
+            }
+          }
+        }
+        const path = document.createElementNS(svgNS, "path");
+        path.setAttribute("fill", "#111111");
+        path.setAttribute("d", d);
+        svg.appendChild(path);
+
+        container.appendChild(svg);
+      } catch (err) {
+        console.warn("QR generation failed:", err);
+        const fallback = document.createElement("span");
+        fallback.className = "rewards-note";
+        fallback.textContent = "Could not render QR";
+        container.appendChild(fallback);
+      }
+    }
+
+    function firstFiniteNumber(candidates, fallback = 0) {
+      for (const value of candidates) {
+        if (value !== null && value !== undefined && value !== "") {
+          const num = Number(value);
+          if (Number.isFinite(num)) return num;
+        }
+      }
+      return fallback;
+    }
+
+    function normalizeRewardItem(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const active = raw.is_active !== false && raw.active !== false;
+      if (!active) return null;
+      return {
+        id: raw.id ?? raw.reward_id ?? null,
+        name: clean(raw.name ?? raw.title ?? raw.reward_name) || "Reward",
+        points: Math.max(
+          0,
+          firstFiniteNumber(
+            [raw.points_cost, raw.points_required, raw.cost_points, raw.points],
+            0
+          )
+        ),
+        description: clean(raw.description ?? raw.unit ?? "")
+      };
+    }
+
+    function normalizeTransaction(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const points = firstFiniteNumber(
+        [raw.points_delta, raw.points_change, raw.points, raw.delta],
+        0
+      );
+      const rawType = clean(raw.type ?? raw.kind ?? raw.tx_type).toLowerCase();
+      const amountInr = firstFiniteNumber(
+        [raw.amount_inr, raw.purchase_amount, raw.amount],
+        null
+      );
+      const isRedeem =
+        rawType.includes("redeem") || rawType.includes("debit") || points < 0;
+      const note = clean(raw.note ?? raw.description ?? raw.reward_name ?? raw.label);
+      const createdAt = clean(raw.created_at ?? raw.timestamp ?? raw.date);
+      return {
+        id: raw.id ?? "",
+        isRedeem,
+        points,
+        amountInr,
+        note:
+          note ||
+          (isRedeem
+            ? "Reward redeemed"
+            : amountInr !== null
+              ? `Purchase ₹${amountInr}`
+              : "Points earned"),
+        createdAt
+      };
+    }
+
+    function normalizeRewardsPayload(data, fallbackCode) {
+      const row = Array.isArray(data) ? data[0] : data;
+      if (!row || typeof row !== "object") return null;
+      if (row.error) throw new Error(String(row.error));
+
+      const customerObj =
+        row.customer && typeof row.customer === "object" ? row.customer : null;
+      const qrCode =
+        clean(row.qr_code ?? customerObj?.qr_code ?? fallbackCode) || fallbackCode;
+      const customerName = clean(
+        row.customer_name ?? row.name ?? customerObj?.name ?? customerObj?.full_name ?? ""
+      );
+      const points = Math.max(
+        0,
+        firstFiniteNumber(
+          [
+            row.points_balance,
+            row.balance,
+            row.points,
+            customerObj?.points_balance,
+            customerObj?.balance,
+            customerObj?.points
+          ],
+          0
+        )
+      );
+      const rawRewards =
+        row.rewards ?? row.free_products ?? row.reward_items ?? null;
+      const rewards = Array.isArray(rawRewards)
+        ? rawRewards.map(normalizeRewardItem).filter(Boolean).sort((a, b) => a.points - b.points)
+        : [];
+      const rawTx =
+        row.transactions ?? row.history ?? row.points_transactions ?? row.ledger ?? [];
+      const transactions = Array.isArray(rawTx)
+        ? rawTx.map(normalizeTransaction).filter(Boolean)
+        : [];
+
+      return { qrCode, customerName, points, rewards, transactions };
+    }
+
+    function formatTxDate(isoString) {
+      if (!isoString) return "";
+      const date = new Date(isoString);
+      if (Number.isNaN(date.getTime())) return isoString;
+      try {
+        return date.toLocaleString("en-IN", {
+          day: "numeric",
+          month: "short",
+          hour: "numeric",
+          minute: "2-digit"
+        });
+      } catch (_) {
+        return date.toLocaleDateString();
+      }
+    }
+
+    async function fetchRewardsByQr(rawCode) {
+      const code = normalizeRewardToken(rawCode);
+      if (!code) throw new Error("Enter a valid card code.");
+
+      const client = await waitForSupabaseClient();
+      if (!client) {
+        throw new Error("Rewards service could not load. Check your internet connection.");
+      }
+
+      const { data, error } = await client.rpc("get_rewards_by_qr", {
+        p_qr_code: code
+      });
+      if (error) {
+        throw new Error(error.message || "Could not load rewards card.");
+      }
+
+      const normalizedData = normalizeRewardsPayload(data, code);
+      if (!normalizedData) {
+        throw new Error(`No rewards card found for "${code}".`);
+      }
+
+      if (!normalizedData.rewards.length) {
+        try {
+          const { data: tableRewards } = await client
+            .from("rewards")
+            .select("*")
+            .order("points_cost", { ascending: true });
+          if (Array.isArray(tableRewards) && tableRewards.length) {
+            normalizedData.rewards = tableRewards
+              .map(normalizeRewardItem)
+              .filter(Boolean)
+              .sort((a, b) => a.points - b.points);
+          }
+        } catch (_) {}
+      }
+
+      return normalizedData;
+    }
+
+    function renderTransactionList(container, transactions, emptyMessage) {
+      container.replaceChildren();
+      if (!transactions.length) {
+        const empty = document.createElement("p");
+        empty.className = "rewards-empty";
+        empty.textContent = emptyMessage;
+        container.appendChild(empty);
+        return;
+      }
+
+      for (const tx of transactions) {
+        const row = document.createElement("div");
+        row.className = "tx-row";
+
+        const info = document.createElement("div");
+        info.className = "tx-info";
+
+        const title = document.createElement("span");
+        title.className = "tx-title";
+        title.textContent = tx.note;
+        info.appendChild(title);
+
+        if (tx.createdAt) {
+          const dt = document.createElement("span");
+          dt.className = "tx-date";
+          dt.textContent = formatTxDate(tx.createdAt);
+          info.appendChild(dt);
+        }
+
+        const pts = document.createElement("span");
+        pts.className = "tx-pts " + (tx.isRedeem ? "is-redeem" : "is-earn");
+        const absPts = Math.abs(tx.points);
+        pts.textContent = (tx.isRedeem ? "-" : "+") + absPts + " pts";
+
+        row.append(info, pts);
+        container.appendChild(row);
+      }
+    }
+
+    function renderCustomerRewardsList(container, data) {
+      container.replaceChildren();
+      if (!data.rewards.length) {
+        const empty = document.createElement("p");
+        empty.className = "rewards-empty";
+        empty.textContent = "No active rewards listed right now.";
+        container.appendChild(empty);
+        return;
+      }
+
+      for (const reward of data.rewards) {
+        const ready = data.points >= reward.points;
+        const pct = reward.points > 0
+          ? Math.max(0, Math.min(100, Math.round((data.points / reward.points) * 100)))
+          : 100;
+        const remaining = Math.max(0, reward.points - data.points);
 
         const row = document.createElement("div");
         row.className = "reward-row" + (ready ? " is-ready" : "");
@@ -2525,22 +3256,14 @@
 
         badges.append(ptsBadge, state);
         info.append(name, badges);
+        top.appendChild(info);
 
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "reward-action";
-        button.textContent = "Redeem";
-        button.disabled = !ready;
-        button.addEventListener("click", () => {
-          if (!ready) return;
-          pendingRedeemIndex = pendingRedeemIndex === index ? null : index;
-          pendingReset = false;
-          setRewardsStatus("");
-          renderRewards();
-        });
-
-        top.append(info, button);
-        row.appendChild(top);
+        if (ready) {
+          const pill = document.createElement("span");
+          pill.className = "demo-chip";
+          pill.textContent = "Ready";
+          top.appendChild(pill);
+        }
 
         const bar = document.createElement("div");
         bar.className = "reward-bar";
@@ -2548,14 +3271,81 @@
         barFill.className = "reward-bar-fill";
         barFill.style.width = pct + "%";
         bar.appendChild(barFill);
-        row.appendChild(bar);
 
-        if (pendingRedeemIndex === index && ready) {
+        row.append(top, bar);
+        container.appendChild(row);
+      }
+    }
+
+    function renderStaffRewardsList(container, data) {
+      container.replaceChildren();
+      if (!data.rewards.length) {
+        const empty = document.createElement("p");
+        empty.className = "rewards-empty";
+        empty.textContent = "No active rewards configured.";
+        container.appendChild(empty);
+        return;
+      }
+
+      for (const reward of data.rewards) {
+        const hasId = reward.id !== null && reward.id !== undefined && reward.id !== "";
+        const ready = hasId && data.points >= reward.points;
+        const remaining = Math.max(0, reward.points - data.points);
+
+        const row = document.createElement("div");
+        row.className = "reward-row" + (ready ? " is-ready" : "");
+
+        const top = document.createElement("div");
+        top.className = "reward-top";
+
+        const info = document.createElement("div");
+        info.className = "reward-info";
+
+        const name = document.createElement("span");
+        name.className = "reward-name";
+        name.textContent = reward.name;
+
+        const badges = document.createElement("div");
+        badges.className = "reward-badges";
+
+        const ptsBadge = document.createElement("span");
+        ptsBadge.className = "pts-badge";
+        ptsBadge.textContent = `${reward.points} pts`;
+
+        const state = document.createElement("span");
+        state.className = "pts-state" + (ready ? " is-ready" : "");
+        state.textContent = !hasId
+          ? "Missing ID"
+          : ready
+            ? "Eligible"
+            : `${remaining} pts short`;
+
+        badges.append(ptsBadge, state);
+        info.append(name, badges);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "reward-action";
+        button.textContent = "Redeem";
+        button.disabled = !ready || rewardsBusy;
+        button.addEventListener("click", () => {
+          if (!ready || rewardsBusy) return;
+          pendingRedeemId = pendingRedeemId === reward.id ? null : reward.id;
+          pendingEarnAmount = null;
+          updateEarnConfirmUI();
+          setRewardsStatus("");
+          renderStaffRewardsList(container, data);
+        });
+
+        top.append(info, button);
+        row.appendChild(top);
+
+        if (pendingRedeemId === reward.id && ready) {
           const confirmBox = document.createElement("div");
           confirmBox.className = "inline-confirm";
 
           const prompt = document.createElement("span");
-          prompt.textContent = `Redeem for ${reward.points} points?`;
+          prompt.textContent = `Redeem ${reward.name} for ${reward.points} pts?`;
 
           const actions = document.createElement("div");
           actions.className = "inline-confirm-actions";
@@ -2564,22 +3354,19 @@
           yesBtn.type = "button";
           yesBtn.className = "btn-confirm";
           yesBtn.textContent = "Confirm";
+          yesBtn.disabled = rewardsBusy;
           yesBtn.addEventListener("click", () => {
-            if (demoPoints < reward.points) return;
-            demoPoints -= reward.points;
-            pendingRedeemIndex = null;
-            saveDemoPoints();
-            setRewardsStatus(`${reward.name} redeemed in demo (${reward.points} points used).`);
-            renderRewards();
+            void executeRedeemReward(reward);
           });
 
           const cancelBtn = document.createElement("button");
           cancelBtn.type = "button";
           cancelBtn.className = "btn-cancel";
           cancelBtn.textContent = "Cancel";
+          cancelBtn.disabled = rewardsBusy;
           cancelBtn.addEventListener("click", () => {
-            pendingRedeemIndex = null;
-            renderRewards();
+            pendingRedeemId = null;
+            renderStaffRewardsList(container, data);
           });
 
           actions.append(yesBtn, cancelBtn);
@@ -2587,16 +3374,285 @@
           row.appendChild(confirmBox);
         }
 
-        rewardList.appendChild(row);
-      });
+        container.appendChild(row);
+      }
     }
 
-    function openRewards() {
-      pendingRedeemIndex = null;
-      pendingReset = false;
+    function updateRewardsChrome() {
+      const isStaff = rewardsMode === "staff";
+      rewardsTitle.textContent = isStaff ? "Shopkeeper Console" : "Store Rewards";
+      rewardsModeChip.textContent = isStaff
+        ? (staffSession ? "Staff" : "Login")
+        : (customerData ? "Live" : "Card");
+      rewardsModeChip.className = "demo-chip " + (
+        isStaff ? "is-staff" : (customerData ? "" : "is-muted")
+      );
+      customerViewEl.hidden = isStaff;
+      staffViewEl.hidden = !isStaff;
+      openStaffLink.textContent = staffSession
+        ? "Open Shopkeeper Console"
+        : "Shopkeeper Login";
+    }
+
+    function renderCustomerView() {
+      updateRewardsChrome();
+      const hasCard = Boolean(savedCardCode);
+      cardTokenForm.hidden = hasCard && !editingCardToken;
+      customerCardStrip.hidden = !hasCard;
+      customerCardLabel.textContent = savedCardCode;
+
+      if (!customerData) {
+        customerLoadedPanel.hidden = true;
+        return;
+      }
+
+      customerLoadedPanel.hidden = false;
+      customerNameLabel.textContent = customerData.customerName
+        ? customerData.customerName
+        : "Your loyalty balance";
+      rewardsBalance.textContent =
+        customerData.points.toLocaleString("en-IN") +
+        (customerData.points === 1 ? " point" : " points");
+
+      const nextReward = customerData.rewards.find(r => customerData.points < r.points);
+      if (nextReward && nextReward.points > 0) {
+        const pct = Math.max(
+          0,
+          Math.min(100, Math.round((customerData.points / nextReward.points) * 100))
+        );
+        const remaining = nextReward.points - customerData.points;
+        loyaltyProgressFill.style.width = pct + "%";
+        loyaltyProgressText.textContent =
+          `${remaining} more ${remaining === 1 ? "point" : "points"} to unlock ${nextReward.name}`;
+      } else if (customerData.rewards.length > 0) {
+        loyaltyProgressFill.style.width = "100%";
+        loyaltyProgressText.textContent = "All free product rewards are unlocked!";
+      } else {
+        loyaltyProgressFill.style.width = "0%";
+        loyaltyProgressText.textContent = "Earn 1 point per ₹10 spent.";
+      }
+
+      const qrPayload = REWARD_QR_PREFIX + customerData.qrCode;
+      rewardsQrTextEl.textContent = qrPayload;
+      renderQrSvg(rewardsQrEl, qrPayload);
+      renderCustomerRewardsList(rewardList, customerData);
+      renderTransactionList(
+        rewardsHistoryEl,
+        customerData.transactions,
+        "No transactions yet. Your points history will appear here."
+      );
+    }
+
+    function updateEarnConfirmUI() {
+      const amount = Number(purchaseAmount.value);
+      if (Number.isFinite(amount) && amount >= 10) {
+        const pts = Math.floor(amount / 10);
+        staffEarnPreview.textContent = `Earns ${pts} ${pts === 1 ? "point" : "points"} (1 pt per ₹10)`;
+      } else if (Number.isFinite(amount) && amount > 0) {
+        staffEarnPreview.textContent = "Minimum ₹10 to earn 1 point.";
+      } else {
+        staffEarnPreview.textContent = "";
+      }
+
+      if (pendingEarnAmount !== null && staffCustomerData) {
+        const pts = Math.floor(pendingEarnAmount / 10);
+        staffEarnConfirmText.textContent =
+          `Add ${pts} pts (₹${pendingEarnAmount}) to ${staffCustomerData.qrCode}?`;
+        staffEarnConfirm.hidden = false;
+      } else {
+        staffEarnConfirm.hidden = true;
+      }
+    }
+
+    function renderStaffView() {
+      updateRewardsChrome();
+      const signedIn = Boolean(staffSession);
+      staffLoginForm.hidden = signedIn;
+      staffConsolePanel.hidden = !signedIn;
+
+      if (!signedIn) {
+        staffCustomerPanel.hidden = true;
+        return;
+      }
+
+      staffEmailBadge.textContent = staffSession.user?.email || "Signed in";
+      if (!staffCustomerData) {
+        staffCustomerPanel.hidden = true;
+        return;
+      }
+
+      staffCustomerPanel.hidden = false;
+      staffCustomerName.textContent = staffCustomerData.customerName || "Customer Card";
+      staffCustomerCode.textContent = staffCustomerData.qrCode;
+      staffCustomerPts.textContent =
+        staffCustomerData.points.toLocaleString("en-IN") + " pts";
+
+      updateEarnConfirmUI();
+      renderStaffRewardsList(staffRewardList, staffCustomerData);
+      renderTransactionList(
+        staffHistoryEl,
+        staffCustomerData.transactions,
+        "No transactions yet for this customer."
+      );
+    }
+
+    async function loadCustomerCard(code, { persist = true, silent = false } = {}) {
+      const token = normalizeRewardToken(code);
+      if (!token) {
+        setRewardsStatus("Please enter a valid card code (e.g. SC-1001).", true);
+        return;
+      }
+      if (persist) saveCardCode(token);
+      editingCardToken = false;
+      cardTokenInput.value = token;
+      if (!silent) setRewardsStatus("Loading rewards card…");
+      renderCustomerView();
+
+      try {
+        const data = await fetchRewardsByQr(token);
+        customerData = data;
+        if (persist) saveCardCode(data.qrCode);
+        if (!silent) setRewardsStatus("");
+        renderCustomerView();
+      } catch (error) {
+        customerData = null;
+        editingCardToken = true;
+        setRewardsStatus(error.message || "Could not load rewards card.", true);
+        renderCustomerView();
+      }
+    }
+
+    async function loadStaffCustomerCard(code, { silent = false } = {}) {
+      const token = normalizeRewardToken(code);
+      if (!token) {
+        setRewardsStatus("Enter or scan a valid SC-REWARD QR code.", true);
+        return;
+      }
+      pendingEarnAmount = null;
+      pendingRedeemId = null;
+      staffLookupInput.value = token;
+      if (!silent) setRewardsStatus(`Loading ${token}…`);
+      try {
+        const data = await fetchRewardsByQr(token);
+        staffCustomerData = data;
+        if (!silent) setRewardsStatus("");
+        renderStaffView();
+      } catch (error) {
+        staffCustomerData = null;
+        setRewardsStatus(error.message || "Could not load customer card.", true);
+        renderStaffView();
+      }
+    }
+
+    async function executeEarnPoints() {
+      if (!staffCustomerData || pendingEarnAmount === null || rewardsBusy) return;
+      const client = await waitForSupabaseClient();
+      if (!client) {
+        setRewardsStatus("Supabase client unavailable.", true);
+        return;
+      }
+
+      const code = staffCustomerData.qrCode;
+      const amount = pendingEarnAmount;
+      rewardsBusy = true;
+      staffEarnYes.disabled = true;
+      staffEarnCancel.disabled = true;
+      setRewardsStatus("Adding points…");
+
+      try {
+        const { data, error } = await client.rpc("earn_points", {
+          p_qr_code: code,
+          p_amount_inr: amount
+        });
+        if (error) throw error;
+
+        pendingEarnAmount = null;
+        purchaseAmount.value = "";
+        const earned = firstFiniteNumber(
+          [
+            data?.points_earned,
+            data?.earned,
+            data?.points_delta,
+            Array.isArray(data) ? data[0]?.points_earned : null
+          ],
+          Math.floor(amount / 10)
+        );
+        await loadStaffCustomerCard(code, { silent: true });
+        if (customerData && customerData.qrCode === code) {
+          customerData = staffCustomerData;
+        }
+        setRewardsStatus(`Added ${earned} ${earned === 1 ? "point" : "points"} for ₹${amount}.`);
+      } catch (error) {
+        setRewardsStatus(error.message || "Could not add points.", true);
+      } finally {
+        rewardsBusy = false;
+        staffEarnYes.disabled = false;
+        staffEarnCancel.disabled = false;
+        renderStaffView();
+      }
+    }
+
+    async function executeRedeemReward(reward) {
+      if (!staffCustomerData || !reward || rewardsBusy) return;
+      const client = await waitForSupabaseClient();
+      if (!client) {
+        setRewardsStatus("Supabase client unavailable.", true);
+        return;
+      }
+
+      const code = staffCustomerData.qrCode;
+      rewardsBusy = true;
+      setRewardsStatus(`Redeeming ${reward.name}…`);
+      renderStaffRewardsList(staffRewardList, staffCustomerData);
+
+      try {
+        const { error } = await client.rpc("redeem_reward", {
+          p_qr_code: code,
+          p_reward_id: reward.id
+        });
+        if (error) throw error;
+
+        pendingRedeemId = null;
+        await loadStaffCustomerCard(code, { silent: true });
+        if (customerData && customerData.qrCode === code) {
+          customerData = staffCustomerData;
+        }
+        setRewardsStatus(`${reward.name} redeemed for ${reward.points} points.`);
+      } catch (error) {
+        setRewardsStatus(error.message || "Could not redeem reward.", true);
+      } finally {
+        rewardsBusy = false;
+        renderStaffView();
+      }
+    }
+
+    async function openRewards(options = {}) {
+      const nextMode = options.mode === "staff" ? "staff" : "customer";
+      rewardsMode = nextMode;
+      pendingEarnAmount = null;
+      pendingRedeemId = null;
       setRewardsStatus("");
-      renderRewards();
+
+      await waitForSupabaseClient(1500);
+      await syncStaffSession();
+
       if (!rewardsDialog.open) rewardsDialog.showModal();
+
+      if (rewardsMode === "staff") {
+        renderStaffView();
+        if (options.cardCode && staffSession) {
+          await loadStaffCustomerCard(options.cardCode);
+        }
+      } else {
+        if (options.cardCode) {
+          await loadCustomerCard(options.cardCode, { persist: true });
+        } else if (savedCardCode && !customerData) {
+          await loadCustomerCard(savedCardCode, { persist: false });
+        } else {
+          cardTokenInput.value = savedCardCode;
+          renderCustomerView();
+        }
+      }
     }
 
     document.getElementById("catalog-back").addEventListener("click", () => {
@@ -2640,49 +3696,150 @@
       else if (searchMatches.length === 1) openItem(searchMatches[0]);
     });
 
-    document.getElementById("rewards-open").addEventListener("click", openRewards);
+    document.getElementById("rewards-open").addEventListener("click", () => {
+      void openRewards({ mode: "customer" });
+    });
     document.getElementById("rewards-close").addEventListener("click", () => rewardsDialog.close());
     rewardsDialog.addEventListener("click", event => {
       if (event.target === rewardsDialog) rewardsDialog.close();
     });
 
-    document.getElementById("rewards-form").addEventListener("submit", event => {
+    cardTokenForm.addEventListener("submit", event => {
       event.preventDefault();
-      const amount = Number(purchaseAmount.value);
-      const earned = Math.floor(amount / 10);
-      if (!Number.isSafeInteger(amount) || amount < 10 ||
-          !Number.isSafeInteger(demoPoints + earned)) {
-        setRewardsStatus("Enter a valid whole rupee amount of at least ₹10.", true);
+      void loadCustomerCard(cardTokenInput.value, { persist: true });
+    });
+
+    customerChangeCardBtn.addEventListener("click", () => {
+      editingCardToken = true;
+      cardTokenInput.value = savedCardCode;
+      setRewardsStatus("");
+      renderCustomerView();
+      cardTokenInput.focus();
+    });
+
+    customerClearCardBtn.addEventListener("click", () => {
+      saveCardCode("");
+      customerData = null;
+      editingCardToken = true;
+      cardTokenInput.value = "";
+      setRewardsStatus("Card cleared from this device.");
+      renderCustomerView();
+    });
+
+    customerRefreshBtn.addEventListener("click", () => {
+      if (savedCardCode) {
+        void loadCustomerCard(savedCardCode, { persist: false });
+      }
+    });
+
+    openStaffLink.addEventListener("click", () => {
+      void openRewards({ mode: "staff" });
+    });
+
+    backToCustomerLink.addEventListener("click", () => {
+      rewardsMode = "customer";
+      pendingEarnAmount = null;
+      pendingRedeemId = null;
+      setRewardsStatus("");
+      renderCustomerView();
+      if (savedCardCode && !customerData) {
+        void loadCustomerCard(savedCardCode, { persist: false });
+      }
+    });
+
+    staffLoginForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const email = clean(staffEmailInput.value);
+      const password = staffPasswordInput.value;
+      if (!email || !password) {
+        setRewardsStatus("Enter both email and password.", true);
         return;
       }
-      demoPoints += earned;
-      pendingRedeemIndex = null;
-      pendingReset = false;
-      purchaseAmount.value = "";
-      saveDemoPoints();
-      setRewardsStatus(`${earned} ${earned === 1 ? "point" : "points"} added from ₹${amount} purchase.`);
-      renderRewards();
+
+      staffLoginBtn.disabled = true;
+      setRewardsStatus("Signing in…");
+      try {
+        const client = await waitForSupabaseClient();
+        if (!client) {
+          throw new Error("Auth service unavailable. Check your internet connection.");
+        }
+        const { data, error } = await client.auth.signInWithPassword({
+          email,
+          password
+        });
+        if (error) throw error;
+        staffSession = data?.session || null;
+        staffPasswordInput.value = "";
+        setRewardsStatus("");
+        renderStaffView();
+      } catch (error) {
+        setRewardsStatus(error.message || "Sign in failed.", true);
+      } finally {
+        staffLoginBtn.disabled = false;
+      }
     });
 
-    rewardsResetBtn.addEventListener("click", () => {
-      pendingReset = true;
-      pendingRedeemIndex = null;
+    staffSignoutBtn.addEventListener("click", async () => {
+      const client = getSupabaseClient();
+      if (client) {
+        try {
+          await client.auth.signOut();
+        } catch (_) {}
+      }
+      staffSession = null;
+      staffCustomerData = null;
+      pendingEarnAmount = null;
+      pendingRedeemId = null;
+      setRewardsStatus("Signed out.");
+      renderStaffView();
+    });
+
+    staffScanBtn.addEventListener("click", () => {
+      staffScanMode = true;
+      if (rewardsDialog.open) rewardsDialog.close();
+      void startScanner();
+    });
+
+    staffLookupForm.addEventListener("submit", event => {
+      event.preventDefault();
+      void loadStaffCustomerCard(staffLookupInput.value);
+    });
+
+    staffRefreshBtn.addEventListener("click", () => {
+      if (staffCustomerData?.qrCode) {
+        void loadStaffCustomerCard(staffCustomerData.qrCode);
+      }
+    });
+
+    purchaseAmount.addEventListener("input", () => {
+      pendingEarnAmount = null;
+      updateEarnConfirmUI();
+    });
+
+    staffEarnForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!staffCustomerData) {
+        setRewardsStatus("Scan or look up a customer card first.", true);
+        return;
+      }
+      const amount = Number(purchaseAmount.value);
+      if (!Number.isSafeInteger(amount) || amount < 10) {
+        setRewardsStatus("Enter a whole rupee amount of at least ₹10 (1 pt per ₹10).", true);
+        return;
+      }
+      pendingEarnAmount = amount;
+      pendingRedeemId = null;
       setRewardsStatus("");
-      renderRewards();
+      renderStaffView();
     });
 
-    document.getElementById("rewards-reset-cancel").addEventListener("click", () => {
-      pendingReset = false;
-      updateResetControls();
+    staffEarnCancel.addEventListener("click", () => {
+      pendingEarnAmount = null;
+      updateEarnConfirmUI();
     });
 
-    document.getElementById("rewards-reset-yes").addEventListener("click", () => {
-      demoPoints = 0;
-      pendingReset = false;
-      pendingRedeemIndex = null;
-      saveDemoPoints();
-      setRewardsStatus("Demo points reset to 0.");
-      renderRewards();
+    staffEarnYes.addEventListener("click", () => {
+      void executeEarnPoints();
     });
 
     searchInput.addEventListener("input", () => {
@@ -2846,8 +4003,9 @@
           return;
         }
 
-        scanMsg.textContent =
-          "Point camera at a barcode or QR code.";
+        scanMsg.textContent = staffScanMode
+          ? "Scan a customer SC-REWARD QR code."
+          : "Point camera at a barcode or QR code.";
 
         syncTorchUI(false);
 
@@ -2929,10 +4087,29 @@
 
       if (!code || scanHandled) return;
 
+      const rewardQrToken = extractRewardQrToken(code);
+      if (rewardQrToken) {
+        scanHandled = true;
+        const openAsStaff = staffScanMode || Boolean(staffSession);
+        staffScanMode = false;
+        void stopScanner();
+        void openRewards({
+          mode: openAsStaff ? "staff" : "customer",
+          cardCode: rewardQrToken
+        });
+        return;
+      }
+
+      if (code.toUpperCase().startsWith(REWARD_QR_PREFIX)) {
+        scanMsg.textContent = "Invalid rewards QR code.";
+        return;
+      }
+
       if (code === "STORE-REWARDS") {
         scanHandled = true;
+        staffScanMode = false;
         void stopScanner();
-        openRewards();
+        void openRewards({ mode: "customer" });
         return;
       }
 
@@ -3116,7 +4293,10 @@
 
     torchBtn.addEventListener("click", toggleTorch);
     scanBtn.addEventListener("click", startScanner);
-    closeScanBtn.addEventListener("click", stopScanner);
+    closeScanBtn.addEventListener("click", () => {
+      staffScanMode = false;
+      void stopScanner();
+    });
     retryScanBtn.addEventListener("click", () => {
       if (typeof window.Html5Qrcode !== "function") {
         reloadScannerScript();
@@ -3136,8 +4316,21 @@
       }
     });
 
+    function handleRewardsUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const cardParam = params.get("card");
+      const staffParam = params.get("staff");
+
+      if (staffParam === "1") {
+        void openRewards({ mode: "staff", cardCode: cardParam || "" });
+      } else if (cardParam && clean(cardParam)) {
+        void openRewards({ mode: "customer", cardCode: cardParam });
+      }
+    }
+
     renderCategories();
     void loadCatalog();
+    handleRewardsUrlParams();
   </script>
 </body>
 </html>
