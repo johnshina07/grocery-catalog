@@ -1,100 +1,49 @@
-# Store Catalog (QR Grocery Catalog)
-
-A mobile-friendly, searchable grocery catalog for a local shop, powered by a published Google Sheet (CSV) and hosted on GitHub Pages. Customers scan a single static QR code at the counter to check live prices, units, categories, and stock availability without installing an app.
-
-## Live Demo
-- **Catalog:** https://johnshina07.github.io/grocery-catalog/
-- **Backend:** Published Google Sheets CSV (`Store Catalog`)
-
-## Architecture & Tech Stack
-- **Frontend:** Single-file `index.html` (HTML, CSS, vanilla JavaScript) with sticky search, category filter chips, and out-of-stock styling.
-- **Data Layer:** Decoupled Google Sheets CSV feed fetched client-side and parsed into item cards.
-- **Hosting:** GitHub Pages with HTTPS enforcement.
-- **Distribution:** Static QR code generated with QRCode Monkey for counter printing/lamination.
-
-## How Store Updates Work
-1. Update item names, categories, prices, units, `stock`, or `keywords` in the **Store Catalog** Google Sheet.
-2. Keep the sheet published to web as CSV.
-3. Refresh the catalog page on mobile to view the updated items.
-
-## Key Engineering Lessons
-- **Local `file://` vs. HTTP/HTTPS:** Opening `index.html` directly via `file://` triggers browser CORS restrictions (`origin: null`) on external CSV fetches; testing with VS Code Live Server and deploying to GitHub Pages resolved this.
-- **Static QR hygiene:** Encoding a plain, unbracketed HTTPS URL in a static QR code avoids trial expiration or redirect failures.
-
-## v1.1 (Images & Card Alignment)
-- Added a local `images/` folder for compressed product thumbnails (under 40 KB) with lazy loading and `onerror` fallback hiding.
-- Added an `image` column (`G1`) in the **Store Catalog** Google Sheet mapped to `./images/<filename>`.
-- Updated `.card` to flex-column and `.price` to `margin-top: auto` for uniform card heights and bottom-aligned prices.
-
-# Store Catalog
-
-A lightweight grocery catalog web app backed by a Google Sheets CSV feed, hosted on GitHub Pages, with barcode and category QR scanning.
-
-**Live Demo:** https://johnshina07.github.io/grocery-catalog/
-
-## How It Works
-- **Data layer:** A Google Sheet (`Store Catalog`) published as CSV (`CSV_URL`) and parsed in `index.html` into cards and category chips.
-- **Scanning (`html5-qrcode`):**
-  - 1D barcodes match against each item's `barcode` column and filter to that product.
-  - Plain-text QR codes (`BEVERAGES`, `SPECIALS`) switch the active category filter.
-- **Controls:** Search input, **Scan** (rear camera on mobile), **Clear** (resets search and category to `All`), and an automatic **Flashlight** toggle when the device supports torch.
-
-## Current Limitations
-- Basic CSV row splitting assumes no unquoted commas inside cells.
-- Public read-only sheet data (suitable for catalogs, not private records).
-
 # Store Catalog — Grocery & Essentials
 
-A mobile-friendly storefront for a local grocery shop, deployed on GitHub Pages with a Google Sheets CSV backend, category filters, image assets, and camera barcode/QR scanning.
+A mobile-first grocery catalog storefront for a local shop, powered by a published Google Sheets CSV feed and hosted on GitHub Pages. Customers can scan a single counter QR code to browse products, check live prices, units, and stock availability, search or scan barcodes, and preview the Store Rewards loyalty card without installing an app.
 
 ## Live Demo & Repository
-- **Repository:** `johnshina07/grocery-catalog`
-- **Branch:** `main` (GitHub Pages)
+- **Live Catalog:** https://johnshina07.github.io/grocery-catalog/
+- **Repository:** `johnshina07/grocery-catalog` (`main` branch, GitHub Pages)
 - **Local Workspace:** `C:\grocery-catalog`
+- **Backend:** Published Google Sheets CSV (`Store Catalog`)
 
-## Features
-- **CSV-Driven Catalog:** Loads product data from a published Google Sheets CSV (`CSV_URL` / `parseCSV`), keeping prices comma-free and currency-symbol-free for safe parsing.
-- **Category & Search Filtering:** Browse items by category or search directly in the catalog.
-- **Camera Barcode / QR Scanning:** Built with `html5-qrcode` (`handleScanMatch`), including lookup support for Ponni Rice (`8901765119964`).
-- **Product Media:** Local images under `images/` with fallback handling when an image is missing.
+## Architecture & Features
+- **Single-File Frontend:** `index.html` (HTML, CSS, vanilla JavaScript) with a sticky compact header, safe-area support, and responsive mobile-first grid.
+- **4-Step Navigation:** Drills down cleanly through **Product → Type → Brands → Detail** with breadcrumb navigation and natural Back button history (including returning directly to search results when an item is opened from search).
+- **Full CSV Parser (`parseCSV`):** Reads the published Google Sheets CSV (`CSV_URL`) with support for quoted fields, commas inside quotes, escaped quotes, and multiline values.
+- **Search & Category Filters:** Instant category chips and word-prefix search across name, brand, product group, type, category, keywords, barcode, and unit.
+- **Barcode & QR Scanning (`html5-qrcode`):**
+  - 1D barcode lookup via `handleScanMatch` (including Ponni Rice `8901765119964`) with graceful loading/retry handling if the scanner CDN is slow.
+  - Category QR codes (`BEVERAGES`, `SPECIALS`) jump directly to matching categories.
+  - `STORE-REWARDS` QR opens the Store Rewards loyalty card modal.
+  - Hardware flashlight toggle (when supported by the device camera) and two-finger pinch-to-zoom with a live zoom indicator.
+- **Store Rewards (Demo):** Compact Rewards pill in the sticky header opening a customer loyalty card dialog with QR code, earning rule (`1 point per ₹10 spent`), progress bars, free product list, shopkeeper purchase entry, and in-dialog confirm/cancel controls for redeeming and resetting points. Demo points are stored locally in `localStorage` (`store-catalog-rewards-demo-v1`).
+- **Product Media:** Local compressed thumbnails under `images/` with lazy loading, clean empty/loading placeholders, and `Image unavailable` fallback on error or missing files.
+- **Stock & Out-of-Stock Handling:** Container cards (Products and Types) show name, image, and item counts without misleading stock dots. Brand and detail views show clear stock status, and Level 2/3 show subtle context banners when listed brand rows are marked out of stock while keeping all brands browseable.
 
 ## Project Structure
-- `index.html` — Main storefront markup, styles, and client-side CSV/scanner logic.
-- `images/` — Product photos referenced by the catalog sheet.
-- `README.md` — Project overview and update notes.
+- `index.html` — Storefront markup, styles, CSV parser, 4-step catalog browser, Store Rewards dialog, and camera scanner logic.
+- `images/` — Product and type photos referenced by exact filename in the catalog sheet.
+- `README.md` — Project overview, storekeeper guide, and workflow notes.
 
-## Updates — 2026-12-31
-- Synced `main` with `origin/main` (`0 ↓ 0 ↑`) so GitHub Pages reflects the latest committed build.
-- Audited `index.html` layout rules (`.card-media`, `.card-foot`, `.price`) and reviewed the `css(vendorPrefix)` lint warning on `-webkit-line-clamp: 2` (line 320).
-- Removed the Kilo Code VS Code extension after free-model picker issues while keeping all local repository files and Git history intact.
+## Storekeeper Google Sheet Guide
 
-## Workflow Notes
-- Edit `index.html` and manage `images/` in VS Code, verify in the browser (`Ctrl+Shift+R`), then commit and push to `main`.
-- Keep `CSV_URL`, `parseCSV`, `handleScanMatch`, barcode `8901765119964`, torch controls, and pinch-to-zoom working during CSS/UI tweaks.
-
-## Updates — 2026-12-31: Catalog sheet cleanup
-
-- Organized the Store Catalog sheet into product blocks with types and brands.
-- Applied alternating block shading, thick borders, bold labels, faded repeats, frozen headers and a stock dropdown.
-- Removed three duplicate conditional formatting rules. Four rules remain.
-- Verified 900 rows (150 types and 750 brands), the requested column order and zero merged cells. Values matched the backup after accounting for numeric barcode notation.
-- The local HTML supports the new headers and retains the published CSV URL. The live site displayed products, but direct CSV access was blocked during verification.
-
-## Catalog navigation and sheet guide
-
-The intended navigation is **Product → Type → Brands → Detail**. Check the live site after deploying the current `index.html`, as the live homepage still displayed brand rows.
-
-Keep these columns in order, without merged cells.
+Keep the sheet formatted with **no merged cells** and these exact **11 columns in order**:
 
 | product | type | brand | price | unit | stock | name | category | barcode | image | keywords |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Rice | Ponni Rice | | | | | Ponni Rice | Grains & Rice | | ponni-rice.jpg | rice |
-| Rice | Ponni Rice | Brand A | 65 | 1 kg | Yes | Ponni Rice - Brand A | Grains & Rice | | brand-a.jpg | rice |
+| Rice | Ponni Rice | Brand A | 65 | 1 kg | Yes | Ponni Rice - Brand A | Grains & Rice | 8901765119964 | brand-a.jpg | rice |
 
-### Storekeeper guide
+1. **Add a type:** Insert a row inside the matching product block. Fill `product`, `type`, `name`, and `category` (plus optional `image`, `price`, `unit`, `keywords` for type reference context). Leave `brand` blank on this main row.
+2. **Add a brand:** Insert a row directly below its type row. Repeat `product` and `type`, then fill `brand`, `name`, `price`, `unit`, `stock`, `category`, `barcode`, and `image` as applicable.
+3. **Out of stock:** Set `stock` to `No` to show **Not available**. To remove a brand permanently, delete only its brand row. Remove a type row only when its brand rows are also removed.
+4. **Photos:** Enter the exact filename located in `images/` (for example `ponni-rice.jpg`). Keep images lightweight for fast mobile loading.
+5. **Check before publishing:** Keep `product` and `type` filled on every row, avoid trailing/double spaces in names, avoid duplicate barcodes on both main and brand rows unless intentional, and refresh the website after the published CSV updates.
 
-1. **Add a type:** Insert a row within the relevant product block. Fill `product`, `type`, `name` and `category`. Leave `brand` blank on this main row.
-2. **Add a brand:** Insert a row directly below its type. Repeat `product` and `type`, then fill the brand, name, price, unit, stock, category, barcode and image as applicable.
-3. **Out of stock:** Set `stock` to `No` to show **Not available**. To remove a brand permanently, delete only its brand row. Remove a type only when its associated brand rows are also removed.
-4. **Photos:** Use the exact filename in `images/`. A type may use an AI illustration while each brand uses its own real photo.
-5. **Check:** Keep product and type filled on every row. Refresh the website after the published CSV updates.
+## Workflow Notes
+- **Local testing:** Always open the app over HTTP/HTTPS (e.g. VS Code Live Server or a local dev server) rather than `file://`, which triggers browser CORS restrictions when fetching the published CSV.
+- **Static QR hygiene:** Encode the plain HTTPS catalog URL (`https://johnshina07.github.io/grocery-catalog/`) in the printed counter QR code so it never depends on redirects or expiring trials.
+- **Core hooks to preserve:** When updating styles or layout in `index.html`, keep `CSV_URL`, `parseCSV`, `handleScanMatch`, barcode `8901765119964`, `STORE-REWARDS` QR trigger, torch controls, pinch-to-zoom, and the 4-step `Product → Type → Brands → Detail` navigation working.
+- **Deploying:** Edit files locally, test in the browser (`Ctrl+Shift+R`), verify `git status` and `git diff`, then commit and push to `main` so GitHub Pages updates the live site.

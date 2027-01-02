@@ -20,15 +20,18 @@
       --accent: #14532d;
       --accent-hover: #0f3f22;
       --accent-soft: #eef7f1;
+      --accent-border: rgba(20, 83, 45, 0.24);
       --accent-ring: rgba(20, 83, 45, 0.2);
       --danger: #991b1b;
       --danger-soft: #fef2f2;
+      --danger-border: rgba(153, 27, 27, 0.2);
       --radius-sm: 10px;
       --radius-md: 12px;
       --radius-lg: 14px;
-      --radius-xl: 16px;
+      --radius-xl: 18px;
       --shadow-card: 0 1px 2px rgba(16, 24, 20, 0.04);
-      --shadow-float: 0 8px 24px rgba(16, 24, 20, 0.2);
+      --shadow-card-hover: 0 4px 14px rgba(16, 24, 20, 0.07);
+      --shadow-float: 0 8px 24px rgba(16, 24, 20, 0.22);
     }
 
     *, *::before, *::after {
@@ -41,6 +44,7 @@
         "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
+      -webkit-font-smoothing: antialiased;
     }
 
     button, input {
@@ -53,6 +57,9 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease,
+        color 0.15s ease, transform 0.1s ease;
     }
 
     button:focus-visible,
@@ -63,22 +70,23 @@
 
     button:disabled {
       cursor: default;
-      opacity: 0.65;
+      opacity: 0.55;
     }
 
     [hidden] {
       display: none !important;
     }
 
+    /* Sticky Header */
     .bar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(246, 247, 245, 0.97);
+      background: rgba(246, 247, 245, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: calc(12px + env(safe-area-inset-top)) 14px 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 12px 8px;
     }
 
     .bar-inner {
@@ -89,7 +97,7 @@
     .search-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .search-field {
@@ -100,59 +108,95 @@
 
     .search-icon {
       position: absolute;
-      left: 12px;
+      left: 11px;
       top: 50%;
       transform: translateY(-50%);
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       color: var(--ink-muted);
       pointer-events: none;
     }
 
     #search {
       width: 100%;
-      height: 44px;
-      padding: 0 12px 0 38px;
+      height: 42px;
+      padding: 0 10px 0 34px;
       font-size: 16px;
       color: var(--ink);
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
+      -webkit-appearance: none;
+      appearance: none;
     }
 
     #search::placeholder {
       color: var(--ink-muted);
+      font-size: 14.5px;
     }
 
     #clear-btn {
-      height: 44px;
-      padding: 0 14px;
+      height: 42px;
+      padding: 0 10px;
       border-radius: var(--radius-md);
-      font-size: 14px;
+      border-color: var(--border-strong);
+      font-size: 13px;
       font-weight: 600;
+      color: var(--ink-secondary);
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
     #clear-btn.has-filter {
       color: var(--accent);
       background: var(--accent-soft);
-      border-color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .rewards-open {
+      height: 42px;
+      padding: 0 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 650;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rewards-open:hover {
+      background: #e1f1e6;
+      border-color: rgba(20, 83, 45, 0.4);
+    }
+
+    .rewards-open:active {
+      transform: scale(0.97);
     }
 
     .cats {
       display: flex;
-      gap: 7px;
+      gap: 6px;
       overflow-x: auto;
-      padding: 10px 2px 4px;
+      padding: 8px 1px 2px;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .cats::-webkit-scrollbar { display: none; }
+    .cats::-webkit-scrollbar {
+      display: none;
+    }
 
     .cats button {
-      min-height: 36px;
-      padding: 6px 14px;
-      font-size: 14px;
+      min-height: 34px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 500;
       color: var(--ink-secondary);
       white-space: nowrap;
       flex-shrink: 0;
@@ -161,16 +205,132 @@
     .cats button.active {
       background: var(--accent);
       border-color: var(--accent);
-      color: white;
+      color: #ffffff;
       font-weight: 600;
     }
 
+    /* Main Catalog */
     .catalog {
       max-width: 960px;
       margin: 0 auto;
-      padding: 12px 14px calc(112px + env(safe-area-inset-bottom));
+      padding: 12px 12px calc(108px + env(safe-area-inset-bottom));
     }
 
+    #catalog-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 10px;
+    }
+
+    #catalog-back {
+      min-height: 36px;
+      padding: 6px 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-color: var(--border-strong);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    #catalog-back:hover {
+      background: var(--surface-subtle);
+    }
+
+    .catalog-crumbs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      min-width: 0;
+    }
+
+    .catalog-crumbs button {
+      padding: 2px 4px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .catalog-crumbs button:hover {
+      background: var(--accent-soft);
+    }
+
+    .catalog-crumbs .crumb-sep {
+      color: var(--ink-muted);
+      user-select: none;
+    }
+
+    .catalog-crumbs .crumb-current {
+      color: var(--ink-secondary);
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    #catalog-title {
+      margin: 2px 0 2px;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    #catalog-subtitle {
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      margin: 0 0 12px;
+    }
+
+    /* Subtle stock/summary context banner for Level 2/3 */
+    .catalog-context {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    .context-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      background: var(--surface-subtle);
+      flex-shrink: 0;
+    }
+
+    .context-body {
+      min-width: 0;
+      display: grid;
+      gap: 2px;
+    }
+
+    .context-title {
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .context-meta {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+
+    /* Product Grid & Cards */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -187,6 +347,25 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card.group-card {
+      position: relative;
+    }
+
+    .group-card .group-trigger {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: var(--radius-lg);
+      background: transparent;
+    }
+
+    .group-card .group-trigger:active {
+      background: rgba(20, 83, 45, 0.04);
     }
 
     .card-media {
@@ -205,7 +384,7 @@
       inset: 0;
       background-position: center;
       background-repeat: no-repeat;
-      background-size: 34px 34px;
+      background-size: 32px 32px;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa49e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z'/%3E%3Cpath d='M3 6h18M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E");
     }
 
@@ -225,13 +404,13 @@
       position: absolute;
       top: 7px;
       left: 7px;
-      padding: 4px 8px;
+      padding: 3px 8px;
       border-radius: 999px;
       font-size: 10.5px;
       font-weight: 700;
       color: var(--danger);
-      background: var(--danger-soft);
-      border: 1px solid rgba(153, 27, 27, 0.18);
+      background: rgba(254, 242, 242, 0.96);
+      border: 1px solid var(--danger-border);
     }
 
     .card-body {
@@ -257,6 +436,7 @@
       font-size: 14px;
       font-weight: 650;
       line-height: 1.3;
+      color: var(--ink);
       overflow-wrap: anywhere;
     }
 
@@ -266,10 +446,17 @@
       color: var(--ink-secondary);
     }
 
+    .card-meta {
+      font-size: 12px;
+      line-height: 1.3;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
     .card-foot {
       margin-top: auto;
       padding-top: 8px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid #eef1ee;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -326,6 +513,7 @@
       background: var(--ink-muted);
     }
 
+    /* Status & Error State */
     .status-msg {
       grid-column: 1 / -1;
       text-align: center;
@@ -333,8 +521,121 @@
       margin: 0;
       color: var(--ink-secondary);
       font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
 
+    .retry-btn {
+      min-height: 40px;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .retry-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Detail View (Level 4) */
+    .catalog-detail {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .detail-image {
+      position: relative;
+      min-height: 240px;
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+    }
+
+    .detail-image.is-loading {
+      background: linear-gradient(90deg, #eff2ee 25%, #e5eae4 50%, #eff2ee 75%);
+      background-size: 200% 100%;
+      animation: detail-shimmer 1.3s ease-in-out infinite;
+    }
+
+    .detail-image.is-empty {
+      border: 1px dashed var(--border-strong);
+      color: var(--ink-muted);
+    }
+
+    @keyframes detail-shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .detail-image img {
+      width: 100%;
+      height: 100%;
+      max-height: 420px;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.18s ease;
+    }
+
+    .detail-image.is-loading img {
+      opacity: 0;
+    }
+
+    .detail-content h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .detail-price {
+      margin: 0 0 12px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-fields {
+      margin: 0;
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .detail-fields div {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid #eef1ee;
+      font-size: 14px;
+    }
+
+    .detail-fields dt {
+      color: var(--ink-secondary);
+    }
+
+    .detail-fields dd {
+      margin: 0;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    /* Floating Scan Button */
     .scan-btn {
       position: fixed;
       right: 16px;
@@ -347,7 +648,7 @@
       justify-content: center;
       gap: 8px;
       background: var(--accent);
-      color: white;
+      color: #ffffff;
       border: 1px solid transparent;
       font-size: 15px;
       font-weight: 650;
@@ -362,12 +663,14 @@
       transform: scale(0.97);
     }
 
+    /* Scanner Box */
     #scanner-box {
       margin-top: 10px;
       padding: 12px;
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-xl);
+      box-shadow: 0 10px 28px rgba(16, 24, 20, 0.1);
     }
 
     .reader-wrap {
@@ -404,9 +707,10 @@
       padding: 4px 9px;
       border-radius: 999px;
       background: rgba(17, 20, 18, 0.8);
-      color: white;
+      color: #ffffff;
       font-size: 12px;
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
       pointer-events: none;
     }
 
@@ -438,24 +742,485 @@
       font-weight: 600;
     }
 
+    #retry-scan {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
     .torch-btn {
       width: 44px;
       height: 44px;
+      padding: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border-color: var(--border-strong);
+      flex-shrink: 0;
     }
 
     .torch-btn[aria-pressed="true"] {
       background: var(--accent);
-      color: white;
+      color: #ffffff;
       border-color: var(--accent);
+    }
+
+    /* Store Rewards Loyalty Modal */
+    #rewards-dialog {
+      width: min(440px, calc(100% - 20px));
+      max-height: 88vh;
+      max-height: 88dvh;
+      overflow: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 0;
+      color: var(--ink);
+      background: var(--surface);
+      box-shadow: 0 20px 50px rgba(16, 24, 20, 0.28);
+    }
+
+    #rewards-dialog::backdrop {
+      background: rgba(18, 22, 20, 0.5);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+
+    .rewards-shell {
+      padding: 18px 18px 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .rewards-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rewards-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .rewards-heading h2 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: -0.01em;
+    }
+
+    .demo-chip {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    #rewards-close {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-color: var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .loyalty-card {
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #14532d 0%, #1c6b3b 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(20, 83, 45, 0.22);
+      display: grid;
+      gap: 10px;
+    }
+
+    .loyalty-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .loyalty-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    #rewards-balance {
+      font-size: 28px;
+      font-weight: 750;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .earn-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .loyalty-progress {
+      display: grid;
+      gap: 5px;
+    }
+
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #86efac;
+      transition: width 0.25s ease;
+    }
+
+    .loyalty-progress-text {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .rewards-qr-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-align: center;
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+    }
+
+    #rewards-qr {
+      display: block;
+      width: 136px;
+      height: 136px;
+      padding: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .rewards-section-title {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .rewards-note {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .rewards-status {
+      margin: 0;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .rewards-status.is-warning {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .reward-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .reward-row {
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      display: grid;
+      gap: 8px;
+    }
+
+    .reward-row.is-ready {
+      border-color: var(--accent-border);
+      background: #f8fcf9;
+    }
+
+    .reward-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .reward-info {
+      min-width: 0;
+      display: grid;
+      gap: 3px;
+    }
+
+    .reward-name {
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .reward-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .pts-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pts-state {
+      color: var(--ink-muted);
+    }
+
+    .pts-state.is-ready {
+      color: var(--accent);
+    }
+
+    .reward-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+
+    .reward-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #16a34a;
+      transition: width 0.25s ease;
+    }
+
+    .reward-action {
+      min-height: 36px;
+      padding: 0 13px;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+      border-color: var(--border-strong);
+    }
+
+    .reward-row.is-ready .reward-action {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .inline-confirm {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .inline-confirm-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .btn-confirm {
+      min-height: 32px;
+      padding: 0 12px;
+      font-size: 12.5px;
+      font-weight: 650;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-confirm.is-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .btn-cancel {
+      min-height: 32px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-color: var(--border-strong);
+      color: var(--ink-secondary);
+    }
+
+    .shopkeeper-card {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      display: grid;
+      gap: 8px;
+    }
+
+    #rewards-form {
+      display: grid;
+      gap: 8px;
+    }
+
+    #rewards-form label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .rewards-form-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    #rewards-form input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      padding: 0 11px;
+      font-size: 15px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    #rewards-form button {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rewards-footer {
+      display: grid;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    #rewards-reset {
+      justify-self: start;
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .rewards-disclaimer {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-card-hover);
+      }
+    }
+
+    @media (max-width: 344px) {
+      .rewards-open .rewards-label {
+        display: none;
+      }
+
+      .rewards-open {
+        width: 42px;
+        padding: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .catalog-detail {
+        grid-template-columns: 1fr;
+        padding: 14px;
+        gap: 14px;
+      }
+
+      .detail-image {
+        min-height: 200px;
+        aspect-ratio: 4 / 3;
+      }
     }
 
     @media (min-width: 600px) {
       .bar {
         padding: calc(14px + env(safe-area-inset-top)) 20px 12px;
+      }
+
+      .search-row {
+        gap: 8px;
+      }
+
+      #search {
+        height: 44px;
+        padding: 0 12px 0 38px;
+      }
+
+      #clear-btn,
+      .rewards-open {
+        height: 44px;
+        padding: 0 14px;
+        font-size: 14px;
       }
 
       .catalog {
@@ -484,99 +1249,14 @@
     @media (prefers-reduced-motion: reduce) {
       * {
         scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
       }
-    }
-    .rewards-open {
-      margin-top: 8px;
-      padding: 7px 14px;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    #rewards-dialog {
-      width: min(440px, calc(100% - 24px));
-      max-height: 85vh;
-      overflow: auto;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-xl);
-      padding: 20px;
-      color: var(--ink);
-      background: var(--surface);
-    }
-
-    #rewards-dialog::backdrop { background: rgba(20, 24, 22, 0.45); }
-    .rewards-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .rewards-heading h2 { margin: 0; }
-    .rewards-note { color: var(--ink-secondary); font-size: 13px; }
-    .rewards-balance { padding: 14px; border-radius: var(--radius-md); background: var(--accent-soft); color: var(--accent); font-size: 22px; font-weight: 700; }
-    #rewards-qr { display: block; width: 150px; height: 150px; margin: 12px auto; }
-    #rewards-form { display: grid; gap: 8px; margin: 12px 0; }
-    #rewards-form input { min-width: 0; padding: 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); }
-    #rewards-dialog button { padding: 8px 12px; }
-    #rewards-form button { background: var(--accent); color: white; }
-    .reward-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--border); }
-    #rewards-status { min-height: 1.4em; color: var(--accent); font-size: 14px; }
-
-    .card.group-card { position: relative; }
-    .group-card .group-trigger {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      border-radius: var(--radius-lg);
-      background: transparent;
-    }
-    .group-hint { color: var(--accent); font-size: 12px; font-weight: 600; }
-    #product-detail h2 { margin: 12px 0 4px; }
-    #product-back { padding: 8px 14px; }
-    #product-variants { display: grid; gap: 8px; }
-    .variant-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-    }
-    .variant-row img { width: 72px; height: 72px; object-fit: cover; border-radius: var(--radius-sm); }
-    .variant-info { flex: 1; min-width: 0; display: grid; gap: 3px; }
-    .variant-name { font-weight: 700; }
-    .variant-row.selected-variant { outline: 2px solid var(--accent); }
-    .catalog [hidden] { display: none !important; }
-    #catalog-nav { margin: 0 0 16px; }
-    #catalog-nav button { padding: 8px 14px; }
-    #catalog-title { margin: 12px 0 4px; }
-    #catalog-subtitle { color: var(--ink-secondary); margin: 0 0 14px; }
-    .catalog-detail {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 24px;
-      padding: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-    }
-    .detail-image {
-      min-height: 220px;
-      display: grid;
-      place-items: center;
-      background: var(--accent-soft);
-      border-radius: var(--radius-md);
-      color: var(--ink-secondary);
-    }
-    .detail-image img { width: 100%; max-height: 420px; object-fit: contain; }
-    .detail-fields { margin: 12px 0 0; display: grid; gap: 10px; }
-    .detail-fields div { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 8px; }
-    .detail-fields dt { color: var(--ink-secondary); }
-    .detail-fields dd { margin: 0; overflow-wrap: anywhere; }
-    @media (max-width: 600px) {
-      .catalog-detail { grid-template-columns: 1fr; padding: 12px; gap: 12px; }
     }
   </style>
 
   <script
+    id="html5-qrcode-script"
     src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"
     defer
   ></script>
@@ -602,13 +1282,34 @@
           <input
             id="search"
             type="search"
-            placeholder="Search rice, dal, oil, soap..."
+            placeholder="Search rice, dal, oil..."
             aria-label="Search catalog"
             autocomplete="off"
           />
         </div>
 
         <button id="clear-btn" type="button">Clear</button>
+
+        <button id="rewards-open"
+                class="rewards-open"
+                type="button"
+                aria-label="Store Rewards">
+          <svg width="15" height="15"
+               viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2.1"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true">
+            <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" />
+            <path d="M2 7h20v5H2z" />
+            <path d="M12 22V7" />
+            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Z" />
+            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z" />
+          </svg>
+          <span class="rewards-label">Rewards</span>
+        </button>
       </div>
 
       <section id="scanner-box" aria-label="Barcode scanner" hidden>
@@ -623,6 +1324,7 @@
 
         <div class="scanner-actions">
           <button id="close-scan" type="button">Close Scanner</button>
+          <button id="retry-scan" type="button" hidden>Retry</button>
 
           <button
             id="torch-btn"
@@ -649,45 +1351,92 @@
       </section>
 
       <nav id="cats" class="cats" aria-label="Product categories"></nav>
-      <button id="rewards-open" class="rewards-open" type="button">Store Rewards</button>
     </div>
   </header>
 
   <main class="catalog">
-      <nav id="catalog-nav" aria-label="Catalog navigation" hidden>
-        <button id="catalog-back" type="button">← Back</button>
-      </nav>
-      <h2 id="catalog-title">Products</h2>
-      <p id="catalog-subtitle"></p>
-      <section id="catalog-detail" aria-label="Product details" hidden></section>
+    <nav id="catalog-nav" aria-label="Catalog navigation" hidden>
+      <button id="catalog-back" type="button">← Back</button>
+      <div id="catalog-crumbs" class="catalog-crumbs"></div>
+    </nav>
+    <h2 id="catalog-title">Products</h2>
+    <p id="catalog-subtitle">Choose a product group</p>
+    <aside id="catalog-context" class="catalog-context" hidden></aside>
+    <section id="catalog-detail" aria-label="Product details" hidden></section>
     <div id="grid" class="grid" aria-live="polite">
       <p class="status-msg">Loading catalog…</p>
     </div>
   </main>
 
   <dialog id="rewards-dialog" aria-labelledby="rewards-title">
-    <div class="rewards-heading">
-      <h2 id="rewards-title">Store Rewards</h2>
-      <button id="rewards-close" type="button">Close</button>
+    <div class="rewards-shell">
+      <div class="rewards-heading">
+        <div class="rewards-title-group">
+          <h2 id="rewards-title">Store Rewards</h2>
+          <span class="demo-chip">Demo</span>
+        </div>
+        <button id="rewards-close" type="button">Close</button>
+      </div>
+
+      <div class="loyalty-card">
+        <div class="loyalty-top">
+          <div>
+            <div class="loyalty-label">Your loyalty balance</div>
+            <div id="rewards-balance">0 points</div>
+          </div>
+          <span class="earn-pill">1 point per ₹10 spent</span>
+        </div>
+        <div class="loyalty-progress">
+          <div class="progress-track">
+            <div id="loyalty-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div id="loyalty-progress-text" class="loyalty-progress-text">
+            Earn 80 points to unlock 1 kg Iodized Salt
+          </div>
+        </div>
+      </div>
+
+      <div class="rewards-qr-card">
+        <svg id="rewards-qr" viewBox="0 0 29 29" role="img" aria-label="Customer rewards QR code" shape-rendering="crispEdges">
+          <rect width="29" height="29" fill="white"></rect>
+          <path fill="black" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM24 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM22 12h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM5 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM24 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM22 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM4 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM24 22h1v1h-1zM4 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM23 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z"></path>
+        </svg>
+        <p class="rewards-note">Scan this customer QR with the catalog scanner to open rewards. Scanning alone does not add points.</p>
+      </div>
+
+      <p id="rewards-status" class="rewards-status" role="status" aria-live="polite" hidden></p>
+
+      <div>
+        <h3 class="rewards-section-title">Free products</h3>
+        <div id="reward-list" class="reward-list"></div>
+      </div>
+
+      <div class="shopkeeper-card">
+        <h3 class="rewards-section-title" style="margin:0;">Add purchase points</h3>
+        <form id="rewards-form">
+          <label for="purchase-amount">Confirmed purchase amount (₹)</label>
+          <div class="rewards-form-row">
+            <input id="purchase-amount" type="number" min="10" step="1" inputmode="numeric" required placeholder="e.g. 100">
+            <button type="submit">Add points</button>
+          </div>
+        </form>
+        <p class="rewards-note">Earn 1 point per ₹10 spent, rounded down.</p>
+      </div>
+
+      <div class="rewards-footer">
+        <div id="rewards-reset-wrap">
+          <button id="rewards-reset" type="button">Reset demo points</button>
+          <div id="rewards-reset-confirm" class="inline-confirm" hidden>
+            <span>Reset points on this device to 0?</span>
+            <div class="inline-confirm-actions">
+              <button id="rewards-reset-yes" class="btn-confirm is-danger" type="button">Reset</button>
+              <button id="rewards-reset-cancel" class="btn-cancel" type="button">Cancel</button>
+            </div>
+          </div>
+        </div>
+        <p class="rewards-disclaimer">Preview only — points are stored locally on this device and cannot be redeemed for real purchases.</p>
+      </div>
     </div>
-    <p class="rewards-note">Demo only. Points are saved on this device and cannot be used for real purchases.</p>
-    <div id="rewards-balance" class="rewards-balance">0 points</div>
-    <svg id="rewards-qr" viewBox="0 0 29 29" role="img" aria-label="Demo customer QR code" shape-rendering="crispEdges">
-      <rect width="29" height="29" fill="white"></rect>
-      <path fill="black" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM24 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM22 12h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM5 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM24 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM22 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM4 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM24 22h1v1h-1zM4 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM23 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z"></path>
-    </svg>
-    <p class="rewards-note">Scan this demo customer QR with the catalog scanner to open rewards. Scanning alone does not earn points.</p>
-    <h3>Shopkeeper demo</h3>
-    <form id="rewards-form">
-      <label for="purchase-amount">Confirmed purchase amount (₹)</label>
-      <input id="purchase-amount" type="number" min="10" step="1" required placeholder="e.g. 100">
-      <button type="submit">Confirm purchase and add points</button>
-    </form>
-    <p class="rewards-note">Earn 1 demo point per ₹10 spent, rounded down.</p>
-    <h3>Free products</h3>
-    <div id="reward-list"></div>
-    <p id="rewards-status" role="status" aria-live="polite"></p>
-    <button id="rewards-reset" type="button">Reset demo points</button>
   </dialog>
 
   <button
@@ -720,6 +1469,8 @@
 
     const CSV_URL =
       "https://docs.google.com/spreadsheets/d/e/2PACX-1vQvcB2HIvM0nyLdWtqqII1fckyw0mZ8gqxqc-hnrr5XiSotsDmwTxmJZ4c7O0QmaVErmNSsEzR8Vgtf/pub?output=csv";
+    const SCANNER_CDN_URL =
+      "https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js";
 
     const searchInput = document.getElementById("search");
     const clearBtn = document.getElementById("clear-btn");
@@ -729,6 +1480,7 @@
     const scanBtn = document.getElementById("scan-btn");
     const scannerBox = document.getElementById("scanner-box");
     const closeScanBtn = document.getElementById("close-scan");
+    const retryScanBtn = document.getElementById("retry-scan");
     const scanMsg = document.getElementById("scan-msg");
     const torchBtn = document.getElementById("torch-btn");
     const readerEl = document.getElementById("reader");
@@ -737,6 +1489,12 @@
     let items = [];
     let activeCat = "All";
     let catalogState = "loading";
+    let isLoadingCatalog = false;
+
+    let scannerScriptState =
+      typeof window.Html5Qrcode === "function" ? "loaded" : "loading";
+    let waitTimer = null;
+    let waitingForScannerScript = false;
 
     let qrScanner = null;
     let scannerState = "idle";
@@ -754,6 +1512,52 @@
     let zoomHideTimer = null;
     let zoomBusy = false;
     let pendingZoom = null;
+
+    // Track deferred html5-qrcode script load state gracefully.
+    function bindScannerScript(scriptEl) {
+      if (!scriptEl) return;
+      scriptEl.addEventListener("load", () => {
+        if (typeof window.Html5Qrcode === "function") {
+          scannerScriptState = "loaded";
+          if (waitingForScannerScript && !closeRequested) {
+            waitingForScannerScript = false;
+            clearTimeout(waitTimer);
+            waitTimer = null;
+            retryScanBtn.hidden = true;
+            void startScanner();
+          }
+        }
+      });
+      scriptEl.addEventListener("error", () => {
+        scannerScriptState = "error";
+        if (waitingForScannerScript) {
+          waitingForScannerScript = false;
+          clearTimeout(waitTimer);
+          waitTimer = null;
+          scanMsg.textContent =
+            "Scanner could not load. Check your connection and tap Retry.";
+          retryScanBtn.hidden = false;
+        }
+      });
+    }
+
+    bindScannerScript(document.getElementById("html5-qrcode-script"));
+
+    function reloadScannerScript() {
+      if (typeof window.Html5Qrcode === "function") {
+        scannerScriptState = "loaded";
+        return;
+      }
+      scannerScriptState = "loading";
+      const existing = document.getElementById("html5-qrcode-script");
+      if (existing) existing.remove();
+      const script = document.createElement("script");
+      script.id = "html5-qrcode-script";
+      script.src = SCANNER_CDN_URL;
+      script.async = true;
+      bindScannerScript(script);
+      document.head.appendChild(script);
+    }
 
     // CSV parsing supports quoted fields, commas, escaped quotes
     // and line breaks inside quoted fields.
@@ -861,12 +1665,23 @@
       return "unknown";
     }
 
-    function showStatus(message) {
+    function showStatus(message, options = {}) {
       grid.replaceChildren();
 
       const p = document.createElement("p");
       p.className = "status-msg";
       p.textContent = message;
+
+      if (options.retry) {
+        const retryBtn = document.createElement("button");
+        retryBtn.type = "button";
+        retryBtn.className = "retry-btn";
+        retryBtn.textContent = "Retry";
+        retryBtn.addEventListener("click", () => {
+          void loadCatalog();
+        });
+        p.appendChild(retryBtn);
+      }
 
       grid.appendChild(p);
     }
@@ -911,25 +1726,22 @@
       }
     }
 
-    function createProductCard(item) {
-      const stock = getStockStatus(item.stock);
+    function safeImageSrc(imageName) {
+      return "./images/" + String(imageName || "")
+        .trim()
+        .split("/")
+        .map(part => encodeURIComponent(part))
+        .join("/");
+    }
 
-      const card = document.createElement("article");
-      card.className = "card";
-
-      if (stock === "out") {
-        card.classList.add("out");
-      }
-
+    function createMediaElement(imageName, altText, showOutBadge = false) {
       const media = document.createElement("div");
       media.className = "card-media";
 
-      const imageName = String(item.image || "").trim();
-
-      if (imageName) {
+      const trimmed = clean(imageName);
+      if (trimmed) {
         const img = document.createElement("img");
-
-        img.alt = item.name || "Product";
+        img.alt = altText || "Product";
         img.loading = "lazy";
         img.decoding = "async";
 
@@ -938,28 +1750,43 @@
           media.classList.add("is-empty");
         }, { once: true });
 
-        const safeImagePath = imageName
-          .split("/")
-          .map(part => encodeURIComponent(part))
-          .join("/");
-
-        img.src = "./images/" + safeImagePath;
+        img.src = safeImageSrc(trimmed);
         media.appendChild(img);
       } else {
         media.classList.add("is-empty");
       }
 
-      if (stock === "out") {
+      if (showOutBadge) {
         const badge = document.createElement("span");
         badge.className = "stock-badge";
         badge.textContent = "Not available";
         media.appendChild(badge);
       }
 
+      return media;
+    }
+
+    function createProductCard(item, options = {}) {
+      const isContainer = Boolean(options.container);
+      const stock = isContainer ? "" : getStockStatus(item.stock);
+
+      const card = document.createElement("article");
+      card.className = "card";
+
+      if (stock === "out") {
+        card.classList.add("out");
+      }
+
+      const media = createMediaElement(
+        item.image,
+        item.name,
+        stock === "out"
+      );
+
       const body = document.createElement("div");
       body.className = "card-body";
 
-      if (item.category) {
+      if (!isContainer && item.category) {
         const category = document.createElement("div");
         category.className = "card-cat";
         category.textContent = item.category;
@@ -978,41 +1805,60 @@
         body.appendChild(unit);
       }
 
-      const foot = document.createElement("div");
-      foot.className = "card-foot";
-
-      if (String(item.price || "").trim() !== "") {
-        const price = document.createElement("div");
-        price.className = "price";
-
-        const currency = document.createElement("span");
-        currency.className = "currency";
-        currency.textContent = "₹";
-
-        price.append(
-          currency,
-          document.createTextNode(String(item.price).trim())
-        );
-
-        foot.appendChild(price);
+      if (options.meta) {
+        const meta = document.createElement("div");
+        meta.className = "card-meta";
+        meta.textContent = options.meta;
+        body.appendChild(meta);
       }
 
-      const stockLabel = document.createElement("span");
-      stockLabel.className = "stock-inline";
+      card.append(media, body);
 
-      if (stock === "out") {
-        stockLabel.classList.add("is-out");
-        stockLabel.textContent = "Not available";
-      } else if (stock === "in") {
-        stockLabel.classList.add("is-in");
-        stockLabel.textContent = "In stock";
-      } else {
-        stockLabel.classList.add("is-unknown");
-        stockLabel.textContent = "Check stock";
+      if (!isContainer) {
+        const showStock = !options.hideUnknownStock || stock !== "unknown";
+        const hasPrice = String(item.price || "").trim() !== "";
+
+        if (hasPrice || showStock) {
+          const foot = document.createElement("div");
+          foot.className = "card-foot";
+
+          if (hasPrice) {
+            const price = document.createElement("div");
+            price.className = "price";
+
+            const currency = document.createElement("span");
+            currency.className = "currency";
+            currency.textContent = "₹";
+
+            price.append(
+              currency,
+              document.createTextNode(String(item.price).trim())
+            );
+
+            foot.appendChild(price);
+          }
+
+          if (showStock) {
+            const stockLabel = document.createElement("span");
+            stockLabel.className = "stock-inline";
+
+            if (stock === "out") {
+              stockLabel.classList.add("is-out");
+              stockLabel.textContent = "Not available";
+            } else if (stock === "in") {
+              stockLabel.classList.add("is-in");
+              stockLabel.textContent = "In stock";
+            } else {
+              stockLabel.classList.add("is-unknown");
+              stockLabel.textContent = "Check stock";
+            }
+
+            foot.appendChild(stockLabel);
+          }
+
+          card.appendChild(foot);
+        }
       }
-
-      foot.appendChild(stockLabel);
-      card.append(media, body, foot);
 
       return card;
     }
@@ -1074,6 +1920,23 @@
     function isMainRow(item) {
       return !clean(item.brand) && normalized(item.name) === normalized(typeName(item));
     }
+    function isPlaceholderBrandName(value) {
+      return /^brand\s+[a-z0-9]+$/i.test(clean(value));
+    }
+    function summarizeBrandStock(brandItems) {
+      const total = brandItems.length;
+      const outCount = brandItems.filter(item => getStockStatus(item.stock) === "out").length;
+      const allOut = total > 0 && outCount === total;
+      const allPlaceholder = allOut && brandItems.every(item => isPlaceholderBrandName(item.brand));
+      return { total, outCount, allOut, allPlaceholder };
+    }
+    function formatTypeReference(mainItem) {
+      if (!mainItem) return "";
+      const parts = [];
+      if (clean(mainItem.price)) parts.push("₹" + clean(mainItem.price));
+      if (clean(mainItem.unit)) parts.push(clean(mainItem.unit));
+      return parts.join(" · ");
+    }
     function catalogTree() {
       const products = new Map();
       for (const item of items) {
@@ -1102,30 +1965,61 @@
     const homeView = () => ({ level: 1 });
     let view = homeView();
     let searchMatches = [];
+
     function typeForView(tree, state) {
       return tree.get(state.product)?.types.get(state.type);
     }
-    function showView(state, push = true) {
-      if (push) history.pushState({ catalogView: state }, "");
+
+    function showView(state, push = true, options = {}) {
+      if (push) {
+        history.pushState({ catalogView: state }, "");
+      }
       view = state;
-      searchInput.value = "";
+      if (typeof options.searchQuery === "string") {
+        searchInput.value = options.searchQuery;
+      } else {
+        searchInput.value = "";
+      }
+      if (typeof options.activeCat === "string") {
+        activeCat = options.activeCat;
+        updateCategoryButtons();
+      }
       renderProducts();
-      window.scrollTo(0, 0);
+      if (options.scroll !== false) {
+        window.scrollTo(0, 0);
+      }
     }
+
     function openItem(item, forceDetail = false) {
       const product = normalized(productName(item));
       const type = typeKey(item);
       const index = items.indexOf(item);
-      const base = { product, type };
-      // Build the same back path for search and scans as for normal browsing.
-      history.replaceState({ catalogView: homeView() }, "");
-      view = homeView();
-      showView({ level: 2, product });
-      showView({ level: 3, ...base });
-      if (forceDetail || !isMainRow(item)) showView({ level: 4, ...base, index });
+      const currentQuery = clean(searchInput.value);
+      const target = (forceDetail || !isMainRow(item))
+        ? { level: 4, product, type, index }
+        : { level: 3, product, type };
+
+      // Preserve search state on the current entry (without wiping earlier history)
+      // so Back naturally returns to the exact search results.
+      if (currentQuery) {
+        const existingState = history.state || {};
+        history.replaceState({
+          ...existingState,
+          catalogView: view,
+          searchQuery: currentQuery,
+          searchCat: activeCat
+        }, "");
+      }
+
+      // Push a single clean transition and render once.
+      showView(target, true);
     }
-    function makeCard(label, subtitle, image, onClick, stock = "") {
-      const card = createProductCard({ name: label, unit: subtitle, image, stock });
+
+    function makeContainerCard(label, countText, image, onClick, meta = "") {
+      const card = createProductCard(
+        { name: label, unit: countText, image },
+        { container: true, meta }
+      );
       card.classList.add("group-card");
       const button = document.createElement("button");
       button.type = "button";
@@ -1135,6 +2029,22 @@
       card.appendChild(button);
       return card;
     }
+
+    function makeSearchCard(item, subtitle, onClick) {
+      const card = createProductCard(
+        { ...item, unit: subtitle },
+        { hideUnknownStock: isMainRow(item) }
+      );
+      card.classList.add("group-card");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "group-trigger";
+      button.setAttribute("aria-label", "Open " + item.name);
+      button.addEventListener("click", onClick);
+      card.appendChild(button);
+      return card;
+    }
+
     function brandCard(item) {
       const card = createProductCard({ ...item, name: clean(item.brand) || item.name });
       card.classList.add("group-card");
@@ -1148,66 +2058,208 @@
       card.appendChild(button);
       return card;
     }
+
+    function renderBreadcrumbs(tree, query) {
+      const crumbsEl = document.getElementById("catalog-crumbs");
+      crumbsEl.replaceChildren();
+      if (query || view.level <= 1) return;
+
+      const parts = [{ label: "Products", action: () => showView(homeView()) }];
+      const product = tree.get(view.product);
+      if (product) {
+        if (view.level === 2) {
+          parts.push({ label: product.name, current: true });
+        } else {
+          parts.push({
+            label: product.name,
+            action: () => showView({ level: 2, product: view.product })
+          });
+        }
+      }
+      const type = typeForView(tree, view);
+      if (type && view.level >= 3) {
+        if (view.level === 3) {
+          parts.push({ label: type.name, current: true });
+        } else {
+          parts.push({
+            label: type.name,
+            action: () => showView({ level: 3, product: view.product, type: view.type })
+          });
+        }
+      }
+
+      parts.forEach((part, idx) => {
+        if (idx > 0) {
+          const sep = document.createElement("span");
+          sep.className = "crumb-sep";
+          sep.textContent = "›";
+          sep.setAttribute("aria-hidden", "true");
+          crumbsEl.appendChild(sep);
+        }
+        if (part.current) {
+          const span = document.createElement("span");
+          span.className = "crumb-current";
+          span.textContent = part.label;
+          crumbsEl.appendChild(span);
+        } else {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = part.label;
+          btn.addEventListener("click", part.action);
+          crumbsEl.appendChild(btn);
+        }
+      });
+    }
+
+    function renderContextBanner(el, options) {
+      el.replaceChildren();
+      if (options.image) {
+        const img = document.createElement("img");
+        img.className = "context-thumb";
+        img.src = safeImageSrc(options.image);
+        img.alt = options.imageAlt || "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.addEventListener("error", () => img.remove(), { once: true });
+        el.appendChild(img);
+      }
+      const body = document.createElement("div");
+      body.className = "context-body";
+
+      const title = document.createElement("div");
+      title.className = "context-title";
+      title.textContent = options.title;
+      body.appendChild(title);
+
+      if (options.meta) {
+        const meta = document.createElement("div");
+        meta.className = "context-meta";
+        meta.textContent = options.meta;
+        body.appendChild(meta);
+      }
+
+      el.appendChild(body);
+      el.hidden = false;
+    }
+
     function renderFullDetail(item) {
       const section = document.getElementById("catalog-detail");
       section.replaceChildren();
+
       const layout = document.createElement("div");
       layout.className = "catalog-detail";
+
       const media = document.createElement("div");
       media.className = "detail-image";
-      media.textContent = "Image unavailable";
-      if (clean(item.image)) {
+
+      const imageName = clean(item.image);
+      if (imageName) {
+        media.classList.add("is-loading");
         const img = document.createElement("img");
-        img.alt = item.name;
-        img.src = "./images/" + item.image.split("/").map(encodeURIComponent).join("/");
-        img.addEventListener("load", () => { media.textContent = ""; media.appendChild(img); }, { once: true });
-        img.addEventListener("error", () => { media.textContent = "Image unavailable"; }, { once: true });
+        img.alt = item.name || "Product image";
+        img.decoding = "async";
+
+        const finishLoad = () => {
+          media.classList.remove("is-loading", "is-empty");
+        };
+
+        img.addEventListener("load", finishLoad, { once: true });
+        img.addEventListener("error", () => {
+          img.remove();
+          media.classList.remove("is-loading");
+          media.classList.add("is-empty");
+          media.textContent = "Image unavailable";
+        }, { once: true });
+
+        img.src = safeImageSrc(imageName);
         media.appendChild(img);
+        if (img.complete && img.naturalWidth > 0) {
+          finishLoad();
+        }
+      } else {
+        media.classList.add("is-empty");
+        media.textContent = "Image unavailable";
       }
+
       const content = document.createElement("div");
+      content.className = "detail-content";
+
       const heading = document.createElement("h3");
-      heading.textContent = item.name;
+      heading.textContent = item.name || "Unnamed product";
       content.appendChild(heading);
+
+      if (clean(item.price)) {
+        const priceEl = document.createElement("p");
+        priceEl.className = "detail-price";
+        priceEl.textContent = "₹" + clean(item.price);
+        content.appendChild(priceEl);
+      }
+
       const stock = getStockStatus(item.stock);
       const fields = document.createElement("dl");
       fields.className = "detail-fields";
       for (const [label, value] of [
-        ["Brand", item.brand || "—"], ["Price", item.price ? "₹" + item.price : "—"],
-        ["Unit", item.unit || "—"], ["Stock", stock === "in" ? "In stock" : stock === "out" ? "Not available" : "Check stock"],
-        ["Category", item.category || "—"], ["Barcode", item.barcode || "—"]
+        ["Brand", clean(item.brand) || "—"],
+        ["Price", clean(item.price) ? "₹" + clean(item.price) : "—"],
+        ["Unit", clean(item.unit) || "—"],
+        ["Stock", stock === "in" ? "In stock" : stock === "out" ? "Not available" : "Check stock"],
+        ["Category", clean(item.category) || "—"],
+        ["Barcode", clean(item.barcode) || "—"]
       ]) {
         const row = document.createElement("div");
         const term = document.createElement("dt");
         const description = document.createElement("dd");
         term.textContent = label;
         description.textContent = value;
-        if (label === "Stock") description.className = "stock-inline " + (stock === "in" ? "is-in" : stock === "out" ? "is-out" : "is-unknown");
+        if (label === "Stock") {
+          description.className = "stock-inline " +
+            (stock === "in" ? "is-in" : stock === "out" ? "is-out" : "is-unknown");
+        }
         row.append(term, description);
         fields.appendChild(row);
       }
+
       content.appendChild(fields);
       layout.append(media, content);
       section.appendChild(layout);
     }
+
     function getSearchWords(value) {
       return String(value ?? "").normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
     }
+
     function renderProducts() {
       const title = document.getElementById("catalog-title");
       const subtitle = document.getElementById("catalog-subtitle");
       const nav = document.getElementById("catalog-nav");
+      const context = document.getElementById("catalog-context");
       const detail = document.getElementById("catalog-detail");
       const query = clean(searchInput.value);
+
       clearBtn.classList.toggle("has-filter", Boolean(query) || activeCat !== "All");
       nav.hidden = !query && view.level === 1;
+      context.hidden = true;
       grid.hidden = false;
       detail.hidden = true;
-      if (catalogState === "loading") { showStatus("Loading catalog…"); return; }
-      if (catalogState === "error") { showStatus("Unable to load catalog right now."); return; }
+
+      if (catalogState === "loading") {
+        document.getElementById("catalog-crumbs").replaceChildren();
+        showStatus("Loading catalog…");
+        return;
+      }
+      if (catalogState === "error") {
+        document.getElementById("catalog-crumbs").replaceChildren();
+        showStatus("Unable to load catalog right now.", { retry: true });
+        return;
+      }
+
       const tree = catalogTree();
       const inCategory = item => activeCat === "All" || item.category === activeCat;
       const visibleType = type => [type.main, ...type.brands].some(item => item && inCategory(item));
       const fragment = document.createDocumentFragment();
+
+      renderBreadcrumbs(tree, query);
+
       if (query) {
         const words = getSearchWords(query);
         const matches = items.filter(item => inCategory(item) && words.length && words.every(word =>
@@ -1215,11 +2267,16 @@
             .some(candidate => candidate.startsWith(word))));
         searchMatches = matches;
         title.textContent = "Search results";
-        subtitle.textContent = matches.length + " matching rows";
-        for (const item of matches) fragment.appendChild(makeCard(
-          item.name, [item.brand, item.unit, item.price ? "₹" + item.price : ""].filter(Boolean).join(" · "),
-          item.image, () => openItem(item), item.stock
-        ));
+        subtitle.textContent = matches.length === 1
+          ? "1 matching item"
+          : `${matches.length} matching items`;
+        for (const item of matches) {
+          fragment.appendChild(makeSearchCard(
+            item,
+            [clean(item.brand), clean(item.unit)].filter(Boolean).join(" · "),
+            () => openItem(item)
+          ));
+        }
       } else if (view.level === 1) {
         title.textContent = "Products";
         subtitle.textContent = "Choose a product group";
@@ -1227,25 +2284,88 @@
           const types = [...product.types.values()].filter(visibleType);
           if (!types.length) continue;
           const image = types.find(type => clean(type.main?.image))?.main.image || "";
-          fragment.appendChild(makeCard(product.name, types.length + " types", image,
-            () => showView({ level: 2, product: key })));
+          const typeLabel = types.length === 1 ? "1 type" : `${types.length} types`;
+          fragment.appendChild(makeContainerCard(
+            product.name,
+            typeLabel,
+            image,
+            () => showView({ level: 2, product: key })
+          ));
         }
       } else if (view.level === 2) {
         const product = tree.get(view.product);
         if (!product) { showView(homeView(), false); return; }
         title.textContent = product.name;
         subtitle.textContent = "Choose a type";
-        for (const type of product.types.values()) {
-          if (!visibleType(type)) continue;
-          fragment.appendChild(makeCard(type.name, type.brands.length + " brands", type.main?.image || "",
-            () => showView({ level: 3, product: view.product, type: type.key })));
+
+        const types = [...product.types.values()].filter(visibleType);
+        const typesWithBrands = types.map(type => ({
+          type,
+          visibleBrands: type.brands.filter(inCategory)
+        }));
+        const nonEmptyBrandSummaries = typesWithBrands
+          .filter(entry => entry.visibleBrands.length > 0)
+          .map(entry => summarizeBrandStock(entry.visibleBrands));
+
+        if (
+          nonEmptyBrandSummaries.length > 0 &&
+          nonEmptyBrandSummaries.every(summary => summary.allOut)
+        ) {
+          const isPlaceholder = nonEmptyBrandSummaries.every(s => s.allPlaceholder);
+          renderContextBanner(context, {
+            title: isPlaceholder
+              ? "Brand stock preview"
+              : "Brands currently out of stock",
+            meta: isPlaceholder
+              ? "All listed sample brand options (Brand A–E) are marked Not available. Select a type to view its details and browse all brands."
+              : "All listed brands in this group are currently marked Not available. Select a type to view details and browse brands."
+          });
+        }
+
+        for (const { type, visibleBrands } of typesWithBrands) {
+          const brandCount = visibleBrands.length === 1
+            ? "1 brand"
+            : `${visibleBrands.length} brands`;
+          const refMeta = formatTypeReference(type.main);
+          fragment.appendChild(makeContainerCard(
+            type.name,
+            brandCount,
+            type.main?.image || "",
+            () => showView({ level: 3, product: view.product, type: type.key }),
+            refMeta
+          ));
         }
       } else if (view.level === 3) {
         const type = typeForView(tree, view);
         if (!type) { showView(homeView(), false); return; }
+        const visibleBrands = type.brands.filter(inCategory);
+        const summary = summarizeBrandStock(visibleBrands);
+
         title.textContent = type.name;
-        subtitle.textContent = "Choose a brand";
-        for (const item of type.brands) if (inCategory(item)) fragment.appendChild(brandCard(item));
+        subtitle.textContent = visibleBrands.length === 1
+          ? "1 brand available to view"
+          : `${visibleBrands.length} brands — choose one for details`;
+
+        if (summary.allOut) {
+          const refParts = [];
+          const refText = formatTypeReference(type.main);
+          if (refText) refParts.push("Type reference: " + refText);
+          refParts.push(
+            summary.allPlaceholder
+              ? `All ${summary.total} sample brand rows are currently marked Not available.`
+              : `All ${summary.total} listed brands are currently marked Not available.`
+          );
+          renderContextBanner(context, {
+            image: type.main?.image || "",
+            imageAlt: type.name,
+            title: type.name,
+            meta: refParts.join(" · ")
+          });
+        }
+
+        for (const item of visibleBrands) {
+          fragment.appendChild(brandCard(item));
+        }
       } else if (view.level === 4) {
         const item = items[view.index];
         if (!item || typeKey(item) !== view.type) { showView(homeView(), false); return; }
@@ -1256,11 +2376,19 @@
         renderFullDetail(item);
         return;
       }
+
       grid.replaceChildren(fragment);
-      if (!grid.childElementCount) showStatus(query ? "No matching items." : "No items available.");
+      if (!grid.childElementCount) {
+        showStatus(query ? "No matching items." : "No items available.");
+      }
     }
 
     async function loadCatalog() {
+      if (isLoadingCatalog) return;
+      isLoadingCatalog = true;
+      catalogState = "loading";
+      renderProducts();
+
       try {
         const response = await fetch(CSV_URL);
 
@@ -1281,14 +2409,22 @@
 
         catalogState = "error";
         renderProducts();
+      } finally {
+        isLoadingCatalog = false;
       }
     }
 
+    // Store Rewards (localStorage demo)
     const rewardsDialog = document.getElementById("rewards-dialog");
     const rewardsBalance = document.getElementById("rewards-balance");
+    const loyaltyProgressFill = document.getElementById("loyalty-progress-fill");
+    const loyaltyProgressText = document.getElementById("loyalty-progress-text");
     const rewardList = document.getElementById("reward-list");
     const rewardsStatus = document.getElementById("rewards-status");
     const purchaseAmount = document.getElementById("purchase-amount");
+    const rewardsResetBtn = document.getElementById("rewards-reset");
+    const rewardsResetConfirm = document.getElementById("rewards-reset-confirm");
+
     const rewardStorageKey = "store-catalog-rewards-demo-v1";
     const rewardProducts = [
       { name: "1 kg Iodized Salt", points: 80 },
@@ -1296,6 +2432,9 @@
       { name: "1 L Sunflower Oil", points: 300 },
       { name: "1 kg Ponni Rice", points: 350 }
     ];
+
+    let pendingRedeemIndex = null;
+    let pendingReset = false;
 
     function loadDemoPoints() {
       try {
@@ -1312,37 +2451,150 @@
       try {
         localStorage.setItem(rewardStorageKey, String(demoPoints));
       } catch (_) {
-        rewardsStatus.textContent = "Device storage is unavailable. Points will last until this page closes.";
+        setRewardsStatus(
+          "Device storage is unavailable. Points will last until this page closes.",
+          true
+        );
       }
+    }
+
+    function setRewardsStatus(message, isWarning = false) {
+      if (!message) {
+        rewardsStatus.textContent = "";
+        rewardsStatus.hidden = true;
+        rewardsStatus.classList.remove("is-warning");
+        return;
+      }
+      rewardsStatus.textContent = message;
+      rewardsStatus.classList.toggle("is-warning", isWarning);
+      rewardsStatus.hidden = false;
+    }
+
+    function updateResetControls() {
+      rewardsResetBtn.hidden = pendingReset;
+      rewardsResetConfirm.hidden = !pendingReset;
     }
 
     function renderRewards() {
-      rewardsBalance.textContent = demoPoints.toLocaleString("en-IN") + " points";
+      rewardsBalance.textContent =
+        demoPoints.toLocaleString("en-IN") + (demoPoints === 1 ? " point" : " points");
+
+      const nextReward = rewardProducts.find(r => demoPoints < r.points);
+      if (nextReward) {
+        const pct = Math.max(0, Math.min(100, Math.round((demoPoints / nextReward.points) * 100)));
+        const remaining = nextReward.points - demoPoints;
+        loyaltyProgressFill.style.width = pct + "%";
+        loyaltyProgressText.textContent =
+          `${remaining} more ${remaining === 1 ? "point" : "points"} to unlock ${nextReward.name}`;
+      } else {
+        loyaltyProgressFill.style.width = "100%";
+        loyaltyProgressText.textContent = "All free product rewards are unlocked!";
+      }
+
+      updateResetControls();
       rewardList.replaceChildren();
-      for (const reward of rewardProducts) {
+
+      rewardProducts.forEach((reward, index) => {
+        const ready = demoPoints >= reward.points;
+        const pct = Math.max(0, Math.min(100, Math.round((demoPoints / reward.points) * 100)));
+        const remaining = Math.max(0, reward.points - demoPoints);
+
         const row = document.createElement("div");
-        row.className = "reward-row";
-        const label = document.createElement("span");
-        label.textContent = reward.name + " · " + reward.points + " points";
+        row.className = "reward-row" + (ready ? " is-ready" : "");
+
+        const top = document.createElement("div");
+        top.className = "reward-top";
+
+        const info = document.createElement("div");
+        info.className = "reward-info";
+
+        const name = document.createElement("span");
+        name.className = "reward-name";
+        name.textContent = reward.name;
+
+        const badges = document.createElement("div");
+        badges.className = "reward-badges";
+
+        const ptsBadge = document.createElement("span");
+        ptsBadge.className = "pts-badge";
+        ptsBadge.textContent = `${reward.points} pts`;
+
+        const state = document.createElement("span");
+        state.className = "pts-state" + (ready ? " is-ready" : "");
+        state.textContent = ready ? "Ready to redeem" : `${remaining} pts to go`;
+
+        badges.append(ptsBadge, state);
+        info.append(name, badges);
+
         const button = document.createElement("button");
         button.type = "button";
+        button.className = "reward-action";
         button.textContent = "Redeem";
-        button.disabled = demoPoints < reward.points;
+        button.disabled = !ready;
         button.addEventListener("click", () => {
-          if (demoPoints < reward.points) return;
-          if (!window.confirm("Redeem " + reward.name + " in this demo?")) return;
-          demoPoints -= reward.points;
-          rewardsStatus.textContent = reward.name + " redeemed in the demo.";
-          saveDemoPoints();
+          if (!ready) return;
+          pendingRedeemIndex = pendingRedeemIndex === index ? null : index;
+          pendingReset = false;
+          setRewardsStatus("");
           renderRewards();
         });
-        row.append(label, button);
+
+        top.append(info, button);
+        row.appendChild(top);
+
+        const bar = document.createElement("div");
+        bar.className = "reward-bar";
+        const barFill = document.createElement("div");
+        barFill.className = "reward-bar-fill";
+        barFill.style.width = pct + "%";
+        bar.appendChild(barFill);
+        row.appendChild(bar);
+
+        if (pendingRedeemIndex === index && ready) {
+          const confirmBox = document.createElement("div");
+          confirmBox.className = "inline-confirm";
+
+          const prompt = document.createElement("span");
+          prompt.textContent = `Redeem for ${reward.points} points?`;
+
+          const actions = document.createElement("div");
+          actions.className = "inline-confirm-actions";
+
+          const yesBtn = document.createElement("button");
+          yesBtn.type = "button";
+          yesBtn.className = "btn-confirm";
+          yesBtn.textContent = "Confirm";
+          yesBtn.addEventListener("click", () => {
+            if (demoPoints < reward.points) return;
+            demoPoints -= reward.points;
+            pendingRedeemIndex = null;
+            saveDemoPoints();
+            setRewardsStatus(`${reward.name} redeemed in demo (${reward.points} points used).`);
+            renderRewards();
+          });
+
+          const cancelBtn = document.createElement("button");
+          cancelBtn.type = "button";
+          cancelBtn.className = "btn-cancel";
+          cancelBtn.textContent = "Cancel";
+          cancelBtn.addEventListener("click", () => {
+            pendingRedeemIndex = null;
+            renderRewards();
+          });
+
+          actions.append(yesBtn, cancelBtn);
+          confirmBox.append(prompt, actions);
+          row.appendChild(confirmBox);
+        }
+
         rewardList.appendChild(row);
-      }
+      });
     }
 
     function openRewards() {
-      rewardsStatus.textContent = "";
+      pendingRedeemIndex = null;
+      pendingReset = false;
+      setRewardsStatus("");
       renderRewards();
       if (!rewardsDialog.open) rewardsDialog.showModal();
     }
@@ -1350,16 +2602,33 @@
     document.getElementById("catalog-back").addEventListener("click", () => {
       if (clean(searchInput.value)) {
         searchInput.value = "";
+        if (history.state?.searchQuery) {
+          history.replaceState({
+            ...history.state,
+            catalogView: view,
+            searchQuery: "",
+            searchCat: activeCat
+          }, "");
+        }
         renderProducts();
-      } else if (view.level > 1 && history.state?.catalogView) {
+      } else if (history.length > 1 && history.state?.catalogView && view.level > 1) {
         history.back();
       } else {
         showView(homeView(), false);
       }
     });
+
     window.addEventListener("popstate", event => {
-      showView(event.state?.catalogView || homeView(), false);
+      const state = event.state || {};
+      const nextView = state.catalogView || homeView();
+      const restoredQuery = typeof state.searchQuery === "string" ? state.searchQuery : "";
+      const restoredCat = typeof state.searchCat === "string" ? state.searchCat : undefined;
+      showView(nextView, false, {
+        searchQuery: restoredQuery,
+        activeCat: restoredCat
+      });
     });
+
     searchInput.addEventListener("keydown", event => {
       if (event.key !== "Enter" || !clean(searchInput.value)) return;
       event.preventDefault();
@@ -1370,28 +2639,49 @@
       if (exact.length === 1) openItem(exact[0], normalized(exact[0].barcode) === query);
       else if (searchMatches.length === 1) openItem(searchMatches[0]);
     });
+
     document.getElementById("rewards-open").addEventListener("click", openRewards);
     document.getElementById("rewards-close").addEventListener("click", () => rewardsDialog.close());
+    rewardsDialog.addEventListener("click", event => {
+      if (event.target === rewardsDialog) rewardsDialog.close();
+    });
+
     document.getElementById("rewards-form").addEventListener("submit", event => {
       event.preventDefault();
       const amount = Number(purchaseAmount.value);
       const earned = Math.floor(amount / 10);
       if (!Number.isSafeInteger(amount) || amount < 10 ||
           !Number.isSafeInteger(demoPoints + earned)) {
-        rewardsStatus.textContent = "Enter a valid whole rupee amount of at least ₹10.";
+        setRewardsStatus("Enter a valid whole rupee amount of at least ₹10.", true);
         return;
       }
       demoPoints += earned;
+      pendingRedeemIndex = null;
+      pendingReset = false;
       purchaseAmount.value = "";
-      rewardsStatus.textContent = earned + " demo points added.";
       saveDemoPoints();
+      setRewardsStatus(`${earned} ${earned === 1 ? "point" : "points"} added from ₹${amount} purchase.`);
       renderRewards();
     });
-    document.getElementById("rewards-reset").addEventListener("click", () => {
-      if (!window.confirm("Reset this device's demo points to zero?")) return;
+
+    rewardsResetBtn.addEventListener("click", () => {
+      pendingReset = true;
+      pendingRedeemIndex = null;
+      setRewardsStatus("");
+      renderRewards();
+    });
+
+    document.getElementById("rewards-reset-cancel").addEventListener("click", () => {
+      pendingReset = false;
+      updateResetControls();
+    });
+
+    document.getElementById("rewards-reset-yes").addEventListener("click", () => {
       demoPoints = 0;
-      rewardsStatus.textContent = "Demo points reset.";
+      pendingReset = false;
+      pendingRedeemIndex = null;
       saveDemoPoints();
+      setRewardsStatus("Demo points reset to 0.");
       renderRewards();
     });
 
@@ -1411,6 +2701,7 @@
       showView(homeView());
     });
 
+    // Scanner Controls
     function syncTorchUI(state) {
       torchOn = Boolean(state);
 
@@ -1426,9 +2717,14 @@
     }
 
     function resetScannerUI() {
+      waitingForScannerScript = false;
+      clearTimeout(waitTimer);
+      waitTimer = null;
+
       scannerBox.hidden = true;
       scanBtn.hidden = false;
       scanBtn.setAttribute("aria-expanded", "false");
+      retryScanBtn.hidden = true;
 
       torchBtn.hidden = true;
       torchBtn.disabled = false;
@@ -1476,22 +2772,42 @@
     async function startScanner() {
       if (scannerState !== "idle") return;
 
+      closeRequested = false;
       scannerBox.hidden = false;
       scanBtn.hidden = true;
       scanBtn.setAttribute("aria-expanded", "true");
-
-      scanMsg.textContent = "Starting camera…";
+      retryScanBtn.hidden = true;
 
       if (typeof window.Html5Qrcode !== "function") {
-        scanMsg.textContent =
-          "Scanner could not load. Check your internet connection.";
+        if (scannerScriptState === "error") {
+          scanMsg.textContent =
+            "Scanner could not load yet. Check your connection and tap Retry.";
+          retryScanBtn.hidden = false;
+          return;
+        }
 
-        scanBtn.hidden = true;
+        waitingForScannerScript = true;
+        scanMsg.textContent = "Loading scanner library…";
+        clearTimeout(waitTimer);
+        waitTimer = setTimeout(() => {
+          if (waitingForScannerScript && typeof window.Html5Qrcode !== "function") {
+            waitingForScannerScript = false;
+            scanMsg.textContent =
+              "Scanner is taking too long to load. Check your connection and tap Retry.";
+            retryScanBtn.hidden = false;
+          }
+        }, 7000);
         return;
       }
 
+      scannerScriptState = "loaded";
+      waitingForScannerScript = false;
+      clearTimeout(waitTimer);
+      waitTimer = null;
+
+      scanMsg.textContent = "Starting camera…";
+
       scannerState = "starting";
-      closeRequested = false;
       scanHandled = false;
 
       try {
@@ -1578,6 +2894,7 @@
           scannerBox.hidden = false;
           scanBtn.hidden = true;
           scanBtn.setAttribute("aria-expanded", "true");
+          retryScanBtn.hidden = false;
 
           scanMsg.textContent =
             "Camera unavailable. Check camera permission and open this page using HTTPS or localhost.";
@@ -1800,6 +3117,12 @@
     torchBtn.addEventListener("click", toggleTorch);
     scanBtn.addEventListener("click", startScanner);
     closeScanBtn.addEventListener("click", stopScanner);
+    retryScanBtn.addEventListener("click", () => {
+      if (typeof window.Html5Qrcode !== "function") {
+        reloadScannerScript();
+      }
+      void startScanner();
+    });
 
     document.addEventListener("visibilitychange", () => {
       if (document.hidden && scannerState !== "idle") {
